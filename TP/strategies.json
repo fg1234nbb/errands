@@ -1,0 +1,4031 @@
+[
+ {
+  "id": 0,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Income & carry",
+  "approachKey": "carry",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Roll-down the yield curve",
+  "description": "Buy a bond longer than your holding period when the curve slopes upward. As time passes the bond rolls to a shorter maturity with a lower yield, and its price rises. Profit is carry plus roll-down, as long as the curve doesn't shift against you.",
+  "plainEnglish": "Longer bonds usually pay a higher yield than shorter ones. If you buy a bond and simply wait, it gets closer to maturity and starts to be priced like a shorter bond, which usually means a higher price. You earn the interest plus that price gain, as long as the overall curve does not move against you.",
+  "example": "Buy a 5-year bond. A year later it is a 4-year bond, and 4-year bonds yield less, so its price has risen.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 1,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Macro & top-down",
+  "approachKey": "macro",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Long-duration Treasuries",
+  "description": "Hold long government bonds as a rate-direction bet or a hedge against recession. Return is mostly yield change multiplied by duration.",
+  "plainEnglish": "A plain bet on where interest rates go. Long government bonds rise a lot in price when rates fall and drop a lot when rates rise. Investors hold them for income, for a bet on falling rates, or as protection when the economy weakens.",
+  "example": "If you think rates will fall next year, you buy 20-year Treasuries now and sell after yields drop.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 2,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Ladder, barbell, bullet",
+  "description": "Choose where on the maturity spectrum to sit. Portfolios with the same duration differ in convexity and reinvestment risk.",
+  "plainEnglish": "Three ways to spread a bond portfolio across maturities. A ladder holds equal amounts at many maturities. A barbell holds short and long bonds and nothing in the middle. A bullet holds everything at one maturity. Each reacts differently to rate moves and to reinvesting money as bonds mature.",
+  "example": "A ladder of 1- to 10-year bonds always has one rung maturing soon, so some cash comes back every year to reinvest.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 3,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Immunization & LDI",
+  "description": "Match the duration of assets to the duration of liabilities so a rate move changes both equally. The core method for pensions and insurers.",
+  "plainEnglish": "Pension funds and insurers owe fixed payments in the future. This method picks bonds so that when rates move, the value of the assets and the value of those promises move by about the same amount. The goal is to stay able to pay, not to beat a benchmark.",
+  "example": "A pension fund owing money in 15 years buys bonds whose rate sensitivity matches that debt.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan AM lists Liability-Driven Investing, Global Insurance Solutions and Outsourced CIO among its capabilities (site navigation, not a performance claim).",
+    "url": "https://am.jpmorgan.com/us/en/asset-management/institutional/about-us/media/press-releases/jp-morgan-asset-management-launches-jp-morgan-managed-futures-plus-etf-nasdaq/"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 4,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "Morningstar: active bond funds still hold well over half of US bond-fund assets, and 86% in municipals.",
+  "starsBasisUrl": "https://www.morningstar.com/funds/bright-spot-actively-managed-funds-amid-dire-picture",
+  "name": "Credit selection & spread carry",
+  "description": "Earn spread over Treasuries and pick issuers whose balance sheets hold up. Needs coverage, leverage and covenant analysis.",
+  "plainEnglish": "Companies pay more interest than the government to borrow. That extra is called the spread. You choose companies that are unlikely to default and collect the extra interest. The work is reading balance sheets and loan terms to decide who will keep paying.",
+  "example": "Choose between two similar companies' bonds by comparing their debt levels and how easily they cover interest.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 5,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Curve & butterfly relative value",
+  "description": "Trade the shape of the curve with duration-neutral pairs: steepeners, flatteners, butterflies.",
+  "plainEnglish": "Instead of betting that rates rise or fall, you bet on the shape of the yield curve: whether it gets steeper or flatter, or whether the middle maturity looks too cheap or too dear compared with the two ends. Positions are sized so overall rate risk cancels out.",
+  "example": "Buy 2-year bonds and sell 10-year bonds in matching size to profit if the gap between them narrows.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 6,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "At scale in 2026",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Swap-spread & cash-futures basis",
+  "description": "Capture small pricing gaps between cash Treasuries, futures and swaps, usually with heavy leverage. UBS reported US basis and European swap-spread trades helped in January 2026, while crowded fixed-income RV struggled in March.",
+  "plainEnglish": "Government bonds, bond futures and interest-rate swaps all give similar exposure but trade at slightly different prices. Traders buy the cheap one and sell the dear one and wait for the gap to close. The gaps are tiny, so large borrowed money is used, which is where the danger lies.",
+  "example": "Buy the Treasury bond, sell the matching futures contract, and collect the price gap as the futures expire.",
+  "skills": [
+   "Economics & rates",
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "UBS hedge fund bulletins, Jan and Mar 2026.",
+    "url": "https://www.ubs.com/global/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-jan-2026.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 7,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Passive, indexing & allocation",
+  "approachKey": "pass",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "J.P. Morgan: only about 17% of fixed-income ETF assets are actively managed, but roughly a third of flows go to active.",
+  "starsBasisUrl": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/regional/en/etfs/power-of-active-fixed-income-etfs.pdf",
+  "name": "Active ETFs, bond-led",
+  "description": "Active managers inside an ETF wrapper. Ultra-short and core bond funds lead.",
+  "plainEnglish": "An exchange-traded fund run by a manager who picks the bonds, instead of tracking an index. You can buy and sell it during the day like a stock. Short-term and core bond funds have led this trend.",
+  "example": "A fund holding mostly one-year-or-shorter bonds that a manager chooses, trading on the stock exchange.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan describes itself as the largest active fixed income ETF investor (over $95bn) and manages the largest active bond ETF, JPST.",
+    "url": "https://am.jpmorgan.com/us/en/asset-management/gim/adv/themes/prod/etfs"
+   },
+   {
+    "firm": "BlackRock",
+    "text": "BlackRock cited ETFs and active fixed income among drivers of $192bn Q2 2026 net inflows, and said active ETFs gathered over $70bn in the last year.",
+    "url": "https://www.marketsmedia.com/?p=156600"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 8,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Agency MBS & securitized RV",
+  "description": "Prepayment and spread trades in mortgage pools. UBS described agency MBS as positive in February 2026.",
+  "plainEnglish": "Mortgage bonds are packages of home loans. Homeowners can repay early, which changes the bond's cash flows, so pricing needs a model of how people prepay. Traders look for packages that look cheap or dear against Treasuries after allowing for that.",
+  "example": "Buy a mortgage bond that pays more than Treasuries by more than your prepayment model says it should.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "UBS hedge fund bulletin, Feb 2026.",
+    "url": "https://www.ubs.com/global/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-feb-2026.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 9,
+  "area": "Fixed income",
+  "areaKey": "fi",
+  "approach": "Execution & market making",
+  "approachKey": "exec",
+  "maturity": "Cradle",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "All-to-all & mid-price protocols",
+  "description": "Buy-side firms trade with each other at mid-price instead of paying dealer spreads. MarketAxess Mid-X volume reached a record $6.9bn in January 2026, up 383%.",
+  "plainEnglish": "Normally a bond investor asks a dealer for a price and pays the dealer's markup. Here investors trade directly with each other on a platform at the middle price, so nobody pays the full markup.",
+  "example": "A fund wanting to sell a corporate bond is matched with another fund wanting to buy it, at the mid price.",
+  "skills": [
+   "Market microstructure"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "MarketAxess January 2026 volume release.",
+    "url": "https://www.barchart.com/story/news/40640/marketaxess-announces-trading-volume-statistics-for-january-2026"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 10,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "Active funds still held $16.0tn of US fund assets at end-2025, against $19.4tn passive (Morningstar).",
+  "starsBasisUrl": "https://www.morningstar.com/funds/bright-spot-actively-managed-funds-amid-dire-picture",
+  "name": "Fundamental stock picking",
+  "description": "Estimate what a business is worth using the valuation toolkit in the row below, then buy what is cheap and avoid what is dear. The oldest approach and still a very large one.",
+  "plainEnglish": "Work out what a business is really worth by studying its sales, profits, debt and prospects, then buy the shares if the market price is lower. Sell when the price catches up or your reasoning turns out wrong. It is the oldest approach and still a very large one.",
+  "example": "Your analysis says a retailer is worth 40 a share and it trades at 28, so you buy it.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 11,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Momentum, trend & patterns",
+  "approachKey": "tech",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Momentum",
+  "description": "Buy recent winners and avoid losers, typically over a 12-month window skipping the latest month. A well-documented anomaly with sharp crashes at reversals.",
+  "plainEnglish": "Stocks that have gone up over the past year tend to keep going for a while, and those that fell tend to keep falling. Momentum buys the recent winners and avoids the losers. It works for long stretches but can reverse sharply when markets turn.",
+  "example": "Rank all stocks by last year's return and buy the top tenth.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 12,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Momentum, trend & patterns",
+  "approachKey": "tech",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Technical & chart patterns",
+  "description": "Trade price and volume patterns and levels. Popular with individual traders, with mixed academic support.",
+  "plainEnglish": "Ignore the company and look only at the price chart and trading volume. Traders look for shapes, trend lines and price levels they believe predict the next move. Popular with individuals, and academic studies are mixed on whether it works after costs.",
+  "example": "Buy when the price rises above its 200-day average, sell when it falls below.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 13,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Passive, indexing & allocation",
+  "approachKey": "pass",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "Morningstar: passive funds held $19.4tn, a 55% share of US fund assets at end-2025.",
+  "starsBasisUrl": "https://www.morningstar.com/funds/bright-spot-actively-managed-funds-amid-dire-picture",
+  "name": "Passive index (beta)",
+  "description": "Own the market cheaply. The benchmark every other strategy is measured against.",
+  "plainEnglish": "Buy a fund that simply owns the whole market, in proportion, at very low cost. You get the market's return, good or bad, with no stock picking. Every active strategy is judged against it.",
+  "example": "Put money in a low-cost fund that holds all the stocks in the S&P 500.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "BlackRock",
+    "text": "iShares passed $6tn in assets in July 2026, and core equity and bond index ETFs led Q2 inflows with $85bn and $61bn.",
+    "url": "https://www.marketsmedia.com/blackrock-ishares-surpasses-6-trillion-in-assets/"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 14,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Quantitative & systematic",
+  "approachKey": "quant",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Multi-factor / smart beta",
+  "description": "Rules-based tilts toward value, momentum, quality, low volatility and size.",
+  "plainEnglish": "Research has found certain traits have historically paid off: cheap stocks, recent winners, profitable companies, stable stocks and smaller companies. A smart-beta fund follows fixed rules to tilt towards these traits instead of using a manager's judgment.",
+  "example": "A fund that owns the cheapest, most profitable companies in the index according to a set formula.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "AQR",
+    "text": "AQR research (Aug 2026) reintroduces style premia investing, which it calls academic alpha, as a liquid, transparent source of uncorrelated returns.",
+    "url": "https://www.aqr.com/Insights/Research"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 15,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Fundamental long/short",
+  "description": "Long the best ideas, short the worst, hedge market exposure. Goldman data show stock-picking funds roughly matched the S&P 500 in 2025 with record leverage, and UBS reported severe drawdowns in March 2026 as rotations overwhelmed stock selection.",
+  "plainEnglish": "A hedge fund buys the stocks it likes and sells short the ones it dislikes, so it can make money on both and needs less luck from the overall market. It still relies on stock-picking skill, and it can lose when the market rotates in ways that ignore company quality.",
+  "example": "Buy a company you think is strong and short its weaker competitor.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Goldman Sachs data via Finimize, 2025 review.",
+    "url": "https://finimize.com/content/hedge-funds-matched-the-sp-500-but-took-on-more-risk"
+   },
+   {
+    "text": "UBS hedge fund bulletin, Mar 2026.",
+    "url": "https://www.ubs.com/ch/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-march-2026.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 16,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Quantitative & systematic",
+  "approachKey": "quant",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "Quant funds were roughly 10% of the largest hedge funds in 2025 (S&P Global, via The Edge).",
+  "starsBasisUrl": "https://theedgemalaysia.com/node/810109",
+  "name": "Systematic equity L/S & stat-arb",
+  "description": "Many small model-driven positions with short holding periods. Goldman's data had systematic funds averaging 19.11% in 2025, and a Goldman note in July 2026 said they gave back about a quarter of their year-to-date gains when crowded tech positions reversed.",
+  "plainEnglish": "Computers run many small buy and sell positions at once, chosen by statistical models, held for short periods, and balanced so the market's direction matters little. Returns come from lots of small edges, and risk comes from many funds running similar models.",
+  "example": "A model buys stocks that lagged their usual partners and sells those that ran ahead, expecting the gap to close.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "BlackRock",
+    "text": "BlackRock named systematic equity among the drivers of its $192bn Q2 2026 net inflows.",
+    "url": "https://www.marketsmedia.com/?p=156600"
+   }
+  ],
+  "marketEvidence": [
+   {
+    "text": "Goldman Sachs 2025 year-end data (secondary report).",
+    "url": "https://markets.financialcontent.com/stocks/article/marketminute-2026-1-7-the-alpha-renaissance-goldman-sachs-reports-record-hedge-fund-gains-in-2025"
+   },
+   {
+    "text": "Goldman note on systematic funds, July 2026 (secondary report).",
+    "url": "https://www.interactivebrokers.com/campus/traders-insight/securities/stocks/ai-trade-unwind-hands-quant-funds-their-worst-run-since-august/"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 17,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Income & carry",
+  "approachKey": "carry",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "Nasdaq counts 800+ option-overlay ETFs with over $250bn in assets (April 2026), half of it in ten funds.",
+  "starsBasisUrl": "https://www.nasdaq.com/articles/index/all-about-etfs-with-options-2026",
+  "name": "Covered-call / equity premium income",
+  "description": "Hold stocks, sell call options for income and give up some upside. JEPI does this on the S&P 500 through equity-linked notes.",
+  "plainEnglish": "Hold shares and sell someone the right to buy them from you at a higher price. You receive cash up front, which becomes income. In exchange you give up the biggest gains if the stock jumps. Popular as an income ETF.",
+  "example": "You own an index fund, sell call options on it each month, and pay out the premium as income.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "JEPI held about $45.5bn and JEPQ about $44.1bn in fund assets on 29 Sep 2026, per J.P. Morgan's product pages.",
+    "url": "https://am.jpmorgan.com/us/en/asset-management/adv/products/jpmorgan-equity-premium-income-etf-etf-shares-46641q332.md"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 18,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "Event-driven & special situations",
+  "approachKey": "event",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Event-driven & merger arbitrage",
+  "description": "Earn the gap between a deal price and the market price. UBS called merger arbitrage stable in early 2026.",
+  "plainEnglish": "When one company agrees to buy another, the target's shares usually trade a little below the deal price. Investors buy and wait for the deal to close to pocket the gap. The risk is that the deal fails and the shares fall.",
+  "example": "A takeover at 50 a share is pending, the stock trades at 48.50, and you buy it to earn 1.50 if it closes.",
+  "skills": [
+   "Reading financial statements",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "UBS hedge fund bulletins, Jan and Feb 2026.",
+    "url": "https://www.ubs.com/global/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-feb-2026.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 19,
+  "area": "Equity",
+  "areaKey": "eq",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Overnight & 24-hour equity trading",
+  "description": "Venues such as Blue Ocean ATS trade overnight, and exchanges are preparing 23/5 and tokenized 24/7 models.",
+  "plainEnglish": "Stock trading used to stop in the evening. New venues now allow trading overnight, and exchanges are working on near around-the-clock markets. Fewer participants are active at night, so prices can be jumpy and the cost of trading is higher.",
+  "example": "Reacting to Asian-market news by trading a US stock at 3 a.m. New York time.",
+  "skills": [
+   "Market microstructure",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Capco 2026 capital markets trends.",
+    "url": "https://view.ceros.com/capco/2026capitalmarketstrends"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 20,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Private & real assets",
+  "approachKey": "priv",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Private equity buyouts",
+  "description": "Buy control of companies using leverage, improve operations and exit in several years.",
+  "plainEnglish": "A firm buys control of a company, often with borrowed money, spends several years improving it, and sells it or lists it on the stock market. Investors commit money for a long time and get cash back when exits happen.",
+  "example": "A fund buys a manufacturer, cuts costs and expands it, then sells it five years later.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 21,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Private & real assets",
+  "approachKey": "priv",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Real estate & infrastructure",
+  "description": "Long-lived cash-flow assets, often inflation-linked, valued with income and cap-rate methods.",
+  "plainEnglish": "Own buildings, roads, pipelines, power or similar long-lived assets that produce rent or fees. Values are based on the income they generate, and many are tied to inflation. It is slow, big-ticket investing.",
+  "example": "A fund buys an office tower or a toll road and earns the rent or tolls.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 22,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Event-driven & special situations",
+  "approachKey": "event",
+  "maturity": "Foundational",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Distressed & special situations",
+  "description": "Buy troubled credit below expected recovery value. Needs legal and balance-sheet skill.",
+  "plainEnglish": "Buy the debt of troubled companies at a deep discount, expecting to be paid more than you paid after a restructuring or bankruptcy. It needs lawyers, balance-sheet skill and patience, and results depend on what courts and creditors decide.",
+  "example": "Buy a bankrupt company's bonds at 40 cents on the dollar and recover 60 later.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 23,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "Foundational",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Convertible arbitrage",
+  "description": "Long the convertible bond, short the stock, and harvest volatility. UBS noted strong issuance supporting it in early 2026.",
+  "plainEnglish": "A convertible bond is a bond that can turn into shares. The trader buys the convertible and sells short the stock, so stock moves cancel out. Profit comes from the bond's interest and from the stock's ups and downs, which the option inside the bond benefits from.",
+  "example": "Own the convertible, short some of the shares, and trade the position as the stock swings.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "UBS hedge fund bulletin, Feb 2026.",
+    "url": "https://www.ubs.com/global/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-feb-2026.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 24,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Private & real assets",
+  "approachKey": "priv",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "Market-size estimates range from about $2.3tn (Preqin, 2025) to above $3tn (public estimates cited by Legal 500).",
+  "starsBasisUrl": "https://www.legal500.com/guides/hot-topic/us-recent-trends-in-private-credit-and-syndicated-loan-markets",
+  "name": "Private credit / direct lending",
+  "description": "Lend directly to mid-sized companies and hold the loan. Earns an illiquidity premium, and 2026 commentary expects weaker players to wash out.",
+  "plainEnglish": "Funds lend straight to mid-sized companies instead of those companies using banks or bond markets. The lender earns higher interest in return for being unable to sell the loan easily, and for taking the risk the borrower struggles.",
+  "example": "A fund lends to a mid-sized business at a floating rate and holds the loan until it is repaid.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan committed $50bn of balance sheet plus nearly $15bn from co-lenders (Feb 2025).",
+    "url": "https://www.jpmorgan.com/about-us/corporate-news/2025/jpmorgan-increases-direct-lending-commitment-to-50-billion"
+   },
+   {
+    "firm": "Ares",
+    "text": "Ares reported private credit AUM of $391.5bn in Q3 2025, 72% of its 2024 total assets.",
+    "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/11/private-credit-gains-ground-among-top-private-equity-managers-94290783"
+   }
+  ],
+  "marketEvidence": [
+   {
+    "text": "Greenwich 2026 trends: private credit shakeout.",
+    "url": "https://www.greenwich.com/node/158117"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 25,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Multi-manager 'pod' platforms",
+  "description": "Many small teams with tight risk limits under one platform. Goldman's survey put 2025 hedge fund returns at +11.8% on average, and through Q3 2026 the spread between large platforms was wide.",
+  "plainEnglish": "A large hedge fund hires many small teams, each with its own strategy and strict loss limits. Money moves toward teams doing well and away from those that stumble. The result is steadier returns, paid for with high costs and many staff.",
+  "example": "A platform fires a team that loses a set amount, and shifts its capital to others.",
+  "skills": [
+   "Quant & statistics",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Goldman Sachs Prime outlook, Jan 2026.",
+    "url": "https://www.goldmansachs.com/insights/articles/hedge-funds-have-momentum-after-posting-double-digit-returns-last-year"
+   },
+   {
+    "text": "LinkedIn hedge fund scorecard, Sep 2026 (secondary source).",
+    "url": "https://ch.linkedin.com/in/juerg-hatz-283a2a30"
+   }
+  ],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 26,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Private & real assets",
+  "approachKey": "priv",
+  "maturity": "Cradle",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Retail access to private markets",
+  "description": "Evergreen funds and retirement-account access are pushing private assets toward individuals. Liquidity design is the open question.",
+  "plainEnglish": "Private funds used to be only for large institutions. New funds that allow periodic withdrawals, and access through retirement accounts, are now opening them to ordinary investors. The open question is how to allow withdrawals when the assets are hard to sell.",
+  "example": "A fund that holds private loans and lets investors withdraw each quarter, subject to limits.",
+  "skills": [
+   "Reading financial statements",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Financial Planning, expert outlook for 2026.",
+    "url": "https://www.financial-planning.com/list/10-experts-predict-whats-next-for-investing-in-2026"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 27,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Private & real assets",
+  "approachKey": "priv",
+  "maturity": "Cradle",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Private-credit stress & secondaries",
+  "description": "If weaker loans wash out, secondary pricing and workouts could become a trading market. One 2026 outlook calls this the toughest environment for private credit since 2008, and KKR, Apollo and BlackRock have been repairing problem funds.",
+  "plainEnglish": "If some private loans go bad, there may be a market for buying them at a discount or for buying fund stakes from investors who want out (secondaries). It is an early idea: stress could create opportunities for those with cash and legal skill.",
+  "example": "A buyer purchases an investor's fund stake at a discount because the investor needs cash.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Within Intelligence, Private Credit Outlook 2026.",
+    "url": "https://www.withintelligence.com/insights/private-credit-outlook-2026/"
+   },
+   {
+    "text": "Bloomberg, 14 May 2026.",
+    "url": "https://www.bloomberg.com/news/articles/2026-05-14/private-credit-crisis-has-kkr-apollo-blackrock-tackling-problem-funds"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 28,
+  "area": "Alternatives & private markets",
+  "areaKey": "alt",
+  "approach": "Private & real assets",
+  "approachKey": "priv",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Strategic-sector direct equity",
+  "description": "A program rather than a trading strategy: direct equity and venture investment in sectors tied to economic security, such as defense, energy and frontier technology.",
+  "plainEnglish": "This is a program more than a trading strategy: putting money directly into companies in areas governments care about for security, such as defence, energy and advanced technology. Returns matter, but so do national aims.",
+  "example": "A fund backing a defence-technology start-up or a domestic chip plant.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "JPMorganChase's $1.5tn, 10-year Security and Resiliency Initiative includes up to $10bn of direct equity and venture investment.",
+    "url": "https://www.jpmorganchase.com/newsroom/press-releases/2025/jpmc-security-resiliency-initiative?stream=top"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 29,
+  "area": "Currencies (FX)",
+  "areaKey": "fx",
+  "approach": "Income & carry",
+  "approachKey": "carry",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Carry trade",
+  "description": "Borrow low-yield currencies and hold high-yield ones. Earns steadily and unwinds sharply when volatility spikes.",
+  "plainEnglish": "Borrow money in a country with low interest rates and put it in a currency that pays high interest, pocketing the difference. It earns steadily, but when markets panic the high-yield currency often drops quickly and the losses can wipe out months of gains.",
+  "example": "Borrow yen at near zero and hold a currency paying 5% interest.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 30,
+  "area": "Currencies (FX)",
+  "areaKey": "fx",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Covered interest parity",
+  "description": "The textbook link between spot, forward and interest-rate differentials. In practice it shows up as the cross-currency basis.",
+  "plainEnglish": "A rule saying the forward price of a currency should reflect the interest-rate gap between two countries, so there is no free lunch. In practice, banks' limited balance sheets cause gaps, called the cross-currency basis.",
+  "example": "If dollar rates are 5% and euro rates 3%, the one-year forward price of the euro adjusts by about 2%.",
+  "skills": [
+   "Economics & rates",
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Large team"
+ },
+ {
+  "id": 31,
+  "area": "Currencies (FX)",
+  "areaKey": "fx",
+  "approach": "Macro & top-down",
+  "approachKey": "macro",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "PPP value",
+  "description": "Buy currencies that look cheap against long-run purchasing power.",
+  "plainEnglish": "Purchasing-power parity says a currency should buy about the same basket of goods everywhere in the long run. If a currency buys much less than it should, it may be cheap. Valuation gaps can last years, so patience is required.",
+  "example": "A burger costs much less in one country than another, suggesting its currency is cheap.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 32,
+  "area": "Currencies (FX)",
+  "areaKey": "fx",
+  "approach": "Momentum, trend & patterns",
+  "approachKey": "tech",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "FX trend following",
+  "description": "Follow persistent moves in currency pairs.",
+  "plainEnglish": "Currency moves tend to persist for a while. Trend followers buy currencies that have been rising and sell those that have been falling, with simple rules and no view on fundamentals. They struggle in choppy, sideways markets.",
+  "example": "Buy a currency pair when it makes a new three-month high.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 33,
+  "area": "Currencies (FX)",
+  "areaKey": "fx",
+  "approach": "Quantitative & systematic",
+  "approachKey": "quant",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Systematic FX",
+  "description": "Rules-based FX models run inside larger rates, FX and commodities franchises.",
+  "plainEnglish": "Computer models trade many currency pairs, mixing signals like interest-rate gaps, valuation, momentum and flows. Often run inside a bank or large fund alongside rates and commodities teams.",
+  "example": "A model scores 20 currencies each day on carry and trend and holds the top-ranked ones.",
+  "skills": [
+   "Quant & statistics",
+   "Market microstructure"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan's FICC Automated Trading Strategies team cites 20+ years of systematic FX, rates and commodities expertise.",
+    "url": "https://www.jpmorgan.com/markets/credit-trading"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 34,
+  "area": "Currencies (FX)",
+  "areaKey": "fx",
+  "approach": "Macro & top-down",
+  "approachKey": "macro",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Discretionary macro FX",
+  "description": "Views on central-bank divergence. UBS cited yen themes and short-USD positioning as sources of gains in January 2026.",
+  "plainEnglish": "Traders form a view on how countries' central banks and economies will diverge, then take positions in their currencies. It is judgment-based rather than rule-based, so results depend on the trader's skill and timing.",
+  "example": "Expect the central bank to cut rates faster than others, so sell its currency.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "UBS hedge fund bulletin, Jan 2026.",
+    "url": "https://www.ubs.com/global/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-jan-2026.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 35,
+  "area": "Commodities",
+  "areaKey": "cmd",
+  "approach": "Income & carry",
+  "approachKey": "carry",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Roll yield",
+  "description": "The shape of the futures curve drives returns. Backwardation pays long holders, contango costs them.",
+  "plainEnglish": "Commodity futures expire, so holders must swap into the next contract. If later contracts are cheaper (backwardation), each swap earns a small gain. If later contracts are dearer (contango), each swap costs money. This can matter more than the price move itself.",
+  "example": "A fund holding oil futures loses a little each month if next month's contract is more expensive.",
+  "skills": [
+   "Economics & rates",
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 36,
+  "area": "Commodities",
+  "areaKey": "cmd",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Calendar & crack spreads",
+  "description": "Trade the price gap between delivery months, or between inputs and refined products.",
+  "plainEnglish": "Trade the price gap between two delivery months of the same commodity, or between crude oil and the products refined from it, such as petrol and diesel. The gap reflects storage and refinery economics, so you bet on that gap, not on the overall price.",
+  "example": "Buy crude oil and sell petrol futures to profit from a wider refinery margin.",
+  "skills": [
+   "Economics & rates",
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 37,
+  "area": "Commodities",
+  "areaKey": "cmd",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Supply-demand fundamentals",
+  "description": "Model inventories, production and demand to anticipate price moves.",
+  "plainEnglish": "Build a picture of how much of a commodity is produced, stored and used, and trade ahead of changes. Inventories, weather, shipping and satellite images are all clues. Data arrives late and gets revised, so speed and care both matter.",
+  "example": "Satellite images show fuller grain silos than expected, so you expect lower wheat prices.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 38,
+  "area": "Commodities",
+  "areaKey": "cmd",
+  "approach": "Momentum, trend & patterns",
+  "approachKey": "tech",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Trend-following CTAs",
+  "description": "Systematic trend across futures. Winton cited short fixed income and long energy as key contributors in September 2026.",
+  "plainEnglish": "Computer-driven funds trade futures in many markets and follow persistent price trends in either direction. They tend to do well in long, strong moves and badly in choppy markets.",
+  "example": "Go long oil futures when they rise through a trend threshold, short when they fall through.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "AQR",
+    "text": "AQR research highlights commodities and trend following as inflation protection (Aug 2026).",
+    "url": "https://www.aqr.com/Insights/Research"
+   }
+  ],
+  "marketEvidence": [
+   {
+    "text": "LinkedIn hedge fund scorecard, Sep 2026 (secondary source).",
+    "url": "https://ch.linkedin.com/in/juerg-hatz-283a2a30"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 39,
+  "area": "Commodities",
+  "areaKey": "cmd",
+  "approach": "Macro & top-down",
+  "approachKey": "macro",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Energy & metals macro",
+  "description": "Geopolitics and rates drove large 2026 moves. UBS recorded gold down 11.5% and oil up 51.6% for March.",
+  "plainEnglish": "Treat oil, gas, gold and industrial metals as a way to bet on growth, inflation, interest rates, the dollar and world events. Events like wars or sanctions can move prices quickly and then reverse.",
+  "example": "Buy gold because you expect falling real interest rates and a weaker dollar.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "UBS hedge fund bulletin, Mar 2026.",
+    "url": "https://www.ubs.com/ch/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-march-2026.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 40,
+  "area": "Commodities",
+  "areaKey": "cmd",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Emissions & carbon markets",
+  "description": "Carbon allowances now appear as their own P&L line in macro-fund reports. UBS noted emissions losses in February 2026.",
+  "plainEnglish": "Governments and companies trade permits to emit carbon. Prices depend on how many permits exist, how strict the rules are, and how much industry needs to emit. Policy changes can move prices sharply.",
+  "example": "A power company buys carbon permits to cover its emissions this year.",
+  "skills": [
+   "Economics & rates",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "UBS hedge fund bulletin, Feb 2026.",
+    "url": "https://www.ubs.com/global/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-feb-2026.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 41,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "Passive, indexing & allocation",
+  "approachKey": "pass",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "60/40 strategic allocation",
+  "description": "A fixed long-run split between stocks and bonds, rebalanced on a schedule.",
+  "plainEnglish": "Keep roughly 60% in stocks and 40% in bonds for the long term and rebalance on a schedule. The mix is meant to grow with stocks and cushion with bonds. It did not cushion in 2022, when both fell together.",
+  "example": "Each January, sell a bit of whichever has grown and buy the other to get back to 60/40.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 42,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "Macro & top-down",
+  "approachKey": "macro",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Tactical asset allocation",
+  "description": "Tilt away from the long-run mix when valuations or the cycle say so.",
+  "plainEnglish": "Start from a long-term mix, then lean for months or a few years toward assets that look cheap or fit the economic cycle, and away from those that look dear. It needs good timing, which is hard.",
+  "example": "Hold slightly more bonds than usual when stocks look expensive and the economy is slowing.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 43,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 2,
+  "starsBasis": "Risk-parity ETF RPAR's assets fell from a $1.6bn peak to $540m, though the style rebounded in 2025 (Bloomberg via Advisor Perspectives).",
+  "starsBasisUrl": "https://www.advisorperspectives.com/articles/2025/09/23/quant-trades-back-19-gain",
+  "name": "Risk parity",
+  "description": "Equalize risk contributions across assets, using leverage on lower-risk bonds. Bridgewater launched All Weather in 1996.",
+  "plainEnglish": "Instead of splitting money evenly, split risk evenly. Bonds are calmer than stocks, so you hold more of them, often with borrowed money to lift returns. It can struggle when rising rates hurt both stocks and bonds.",
+  "example": "Hold bonds worth much more than the stocks, so each contributes similar swings to the portfolio.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "Bridgewater",
+    "text": "Bridgewater launched All Weather, the risk-parity strategy, in 1996.",
+    "url": "https://www.investmentnews.com/companies/bridgewater-associates/264888?page=1"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 44,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "Macro & top-down",
+  "approachKey": "macro",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Discretionary global macro",
+  "description": "Take views on growth, inflation and policy across rates, FX, equities and commodities.",
+  "plainEnglish": "A manager forms views on growth, inflation and central banks, then trades bonds, currencies, stocks and commodities across the world. It is judgment-driven and often uses leverage, so results vary widely between managers.",
+  "example": "Expect inflation to stay high, so sell government bonds and buy commodities.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "Bridgewater",
+    "text": "Bridgewater's flagship Pure Alpha fund trades global macroeconomic trends.",
+    "url": "https://www.investmentnews.com/companies/bridgewater-associates/264888?page=1"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 45,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "Momentum, trend & patterns",
+  "approachKey": "tech",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Managed futures / systematic macro",
+  "description": "Trend and carry across rates, FX, equities and commodities, now also available as an ETF.",
+  "plainEnglish": "Rule-based funds that trade futures across bonds, currencies, stocks and commodities, using trend and carry signals. Available to ordinary investors through funds and ETFs.",
+  "example": "A fund goes long stock futures in an uptrend and short bond futures in a downtrend.",
+  "skills": [
+   "Quant & statistics",
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan launched the Managed Futures Plus ETF (JPFP) on 28 May 2026, drawing on its Multi-Asset Solutions systematic macro models.",
+    "url": "https://am.jpmorgan.com/us/en/asset-management/adv/about-us/media/press-releases/jp-morgan-asset-management-launches-jp-morgan-managed-futures-plus-etf-nasdaq/"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 46,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "Passive, indexing & allocation",
+  "approachKey": "pass",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Outsourced CIO & multi-asset solutions",
+  "description": "A provider runs the whole allocation for pensions, insurers and endowments.",
+  "plainEnglish": "A pension, insurer, charity or endowment hands the running of its whole portfolio to an outside firm. The firm sets the mix, picks managers and handles reporting, acting as the investment office.",
+  "example": "A small charity pays a firm to manage its investments instead of hiring its own staff.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "Listed as a J.P. Morgan AM capability (site navigation).",
+    "url": "https://am.jpmorgan.com/us/en/asset-management/institutional/about-us/media/press-releases/jp-morgan-asset-management-launches-jp-morgan-managed-futures-plus-etf-nasdaq/"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 47,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "Income & carry",
+  "approachKey": "carry",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Volatility carry & risk premia",
+  "description": "Harvest premia such as short volatility under strict risk caps. Equity premium income is the retail-friendly version.",
+  "plainEnglish": "Markets often charge more for insurance than the losses turn out to cost. Funds earn that premium, for example by selling options, under strict risk limits. Most of the time it pays slowly, and occasionally it loses a lot at once.",
+  "example": "Sell options on an index each month and keep the premium unless the market crashes.",
+  "skills": [
+   "Derivatives & volatility",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 48,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Prediction-market signals",
+  "description": "Asset managers and hedge funds watch Kalshi and Polymarket odds next to economic data around Fed meetings and data releases.",
+  "plainEnglish": "Websites let people bet on events such as interest-rate decisions or election outcomes. Investors now watch those odds next to economic data to see what the crowd expects. It is an early idea with thin trading.",
+  "example": "The market gives 70% odds of a rate cut, which you compare with what bond prices imply.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "IBISWorld, Mar 2026.",
+    "url": "https://www.ibisworld.com/blog/financial-markets-and-the-rise-of-prediction-markets/"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 49,
+  "area": "Multi-asset & macro",
+  "areaKey": "ma",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Agentic AI portfolio assistants",
+  "description": "Autonomous agents that research, propose and rebalance. Banks are scaling them internally, while Greenwich expects trading itself to stay deterministic through 2026.",
+  "plainEnglish": "AI programs that do research, suggest trades and rebalance on their own, with some human oversight. Banks are building them internally. A key issue is how to watch over what an AI agent actually does.",
+  "example": "An assistant reads the news, proposes portfolio changes, and a manager approves them.",
+  "skills": [
+   "Quant & statistics",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "World Economic Forum finance trends, Jan 2026.",
+    "url": "https://www.weforum.org/stories/financial-and-monetary-systems/banking-enters-the-agentic-era-and-other-finance-news-to-know/"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 50,
+  "area": "Execution & market structure",
+  "areaKey": "ex",
+  "approach": "Execution & market making",
+  "approachKey": "exec",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "Estimates cited by The TRADE put algorithmic trading at 60-73% of US equity volume, citing J.P. Morgan and Bloomberg.",
+  "starsBasisUrl": "https://www.thetradenews.com/?p=104923",
+  "name": "VWAP / TWAP / POV algos",
+  "description": "Slice a large order so it tracks a volume or time benchmark.",
+  "plainEnglish": "When you must buy or sell a big order, doing it all at once moves the price against you. These programs split it into slices over the day to follow the day's average price (VWAP), time (TWAP) or a share of trading volume (POV).",
+  "example": "Sell one million shares in small pieces through the day rather than in a single trade.",
+  "skills": [
+   "Market microstructure"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan's algo suite offers VWAP, POV and liquidity-seeking strategies, and J.P. Morgan AM reports 75% of its equity trading flow is automated (media report).",
+    "url": "https://privatebank.jpmorgan.com/apac/en/insights/markets-and-investing/jp-morgan-electronic-equity-trading-service"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 51,
+  "area": "Execution & market structure",
+  "areaKey": "ex",
+  "approach": "Execution & market making",
+  "approachKey": "exec",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "Non-bank liquidity providers' revenue hit a record $114bn in 2025, and Citadel Securities executes about 35% of US-listed retail volume.",
+  "starsBasisUrl": "https://hedgeweek.com/news/non-bank-trading-firms-surge-as-jane-street-and-citadel-securities-drive-record-114bn-revenue-pool",
+  "name": "Market making",
+  "description": "Quote both sides, earn the spread and manage inventory risk. Specialist non-bank firms have taken a large share from banks.",
+  "plainEnglish": "Quote a price to buy and a slightly higher price to sell, and earn the gap many times a day. The risk is being stuck with stock that moves against you. Specialist non-bank firms now do much of this.",
+  "example": "Quote 100.00 to buy and 100.02 to sell a stock, and earn 0.02 each time both sides trade.",
+  "skills": [
+   "Market microstructure"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "Citadel Securities",
+    "text": "Citadel Securities calls itself the #1 US retail market maker, executing about 35% of US-listed retail volume (1H 2026).",
+    "url": "https://www.citadelsecurities.com/news-and-insights/global-market-intelligence/1h-2026-market-structure-flows/"
+   },
+   {
+    "firm": "Jane Street",
+    "text": "Jane Street's trading revenues are on course to exceed $40bn in 2026, against $11bn in 2023.",
+    "url": "https://hedgeweek.com/news/jane-street-captures-17-of-us-retail-options-market-as-trading-revenues-surge"
+   },
+   {
+    "firm": "Goldman Sachs",
+    "text": "IFR (June 2026): Goldman is pushing an anonymised trading offering to compete with non-bank market makers.",
+    "url": "https://www.ifre.com/people-and-markets/2437820/goldman-sachs-takes-fight-to-marketmakers-in-anonymised-trading-push"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Dealer or bank desk",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 52,
+  "area": "Execution & market structure",
+  "areaKey": "ex",
+  "approach": "Execution & market making",
+  "approachKey": "exec",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Best execution & trade-cost analysis",
+  "description": "Measure what trades cost against benchmarks and document why a broker or venue was chosen. A professional-standards duty as much as a strategy.",
+  "plainEnglish": "Measure what trades really cost against benchmarks, and record why a particular broker or venue was used. Asset managers owe their clients a duty to get good results, so this is part strategy and part professional duty.",
+  "example": "Compare each trade's price against the day's average to see which broker gave the best results.",
+  "skills": [
+   "Market microstructure"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 53,
+  "area": "Execution & market structure",
+  "areaKey": "ex",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "ETF & index arbitrage",
+  "description": "Keep an ETF's price in line with its basket by creating and redeeming shares.",
+  "plainEnglish": "If an ETF's price drifts from the value of the stocks it holds, specialist firms buy the cheaper side and sell the dearer one, then create or cancel ETF shares to close the gap. This keeps ETF prices honest.",
+  "example": "The ETF trades slightly below the value of its stocks, so a firm buys the ETF and sells the stocks.",
+  "skills": [
+   "Market microstructure",
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 54,
+  "area": "Execution & market structure",
+  "areaKey": "ex",
+  "approach": "Execution & market making",
+  "approachKey": "exec",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Retail options market making",
+  "description": "Wholesalers pay brokers for retail option orders and hedge the risk. Jane Street became the third-largest payer, at about 17% of the market, within two years of entering.",
+  "plainEnglish": "Wholesale firms pay brokers to handle ordinary investors' option orders. They quote prices and then hedge the risk they take on. It is a high-volume business that rewards speed and strong risk systems.",
+  "example": "A wholesaler buys the option you sell at a small discount to fair value and hedges it in the market.",
+  "skills": [
+   "Market microstructure",
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "Jane Street",
+    "text": "Jane Street was about 17% of US retail options order-flow payments, behind Citadel Securities and the IMC and Dash partnership.",
+    "url": "https://hedgeweek.com/news/jane-street-captures-17-of-us-retail-options-market-as-trading-revenues-surge"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Dealer or bank desk",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 55,
+  "area": "Execution & market structure",
+  "areaKey": "ex",
+  "approach": "Quantitative & systematic",
+  "approachKey": "quant",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "Barclays: electronic RFQs reached 40% of investment-grade trades in 2025, overtaking voice trading.",
+  "starsBasisUrl": "https://www.treasuryandrisk.com/amp/2026/05/05/wall-street-is-trusting-bots-with-biggest-corporate-bond-trades/",
+  "name": "Systematic credit trading",
+  "description": "Models quote and hedge bonds automatically across trade sizes. US corporate bond volume averaged a record $65bn a day in March 2026.",
+  "plainEnglish": "Computers quote and hedge corporate bonds automatically, including for trades of different sizes. Bonds trade less often than stocks, so models must estimate fair prices when there is no recent trade.",
+  "example": "A system quotes a bond price using prices of similar bonds and adjusts as new trades arrive.",
+  "skills": [
+   "Market microstructure",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan runs a systematic credit team of about 40 people in four countries, inside a unified FICC automated trading group.",
+    "url": "https://www.jpmorgan.com/markets/credit-trading"
+   }
+  ],
+  "marketEvidence": [
+   {
+    "text": "Greenwich Coalition, Apr 2026 data spotlight.",
+    "url": "https://www.greenwich.com/printpdf/158576"
+   }
+  ],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Asset manager"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 56,
+  "area": "Execution & market structure",
+  "areaKey": "ex",
+  "approach": "Execution & market making",
+  "approachKey": "exec",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "Portfolio trading handled 9% of US credit volume in 2024 (Bloomberg).",
+  "starsBasisUrl": "https://www.bloomberg.com/news/articles/2025-01-23/wall-street-s-tech-powered-bond-trades-hit-record-1-trillion",
+  "name": "Portfolio trading",
+  "description": "Trade a basket of hundreds of bonds in one ticket at one price. MarketAxess portfolio trading hit a record $2.3bn a day in March 2026.",
+  "plainEnglish": "Buy or sell a whole basket of hundreds of bonds in one ticket at one price, rather than one at a time. It saves effort and can lower costs for large investors.",
+  "example": "A fund sells 400 bonds in a single trade to raise cash quickly.",
+  "skills": [
+   "Market microstructure"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan's systematic credit offering covers single-name, basket and portfolio workflows.",
+    "url": "https://www.jpmorgan.com/markets/credit-trading"
+   }
+  ],
+  "marketEvidence": [
+   {
+    "text": "MarketAxess March 2026 volume release.",
+    "url": "https://www.marketsmedia.com/?p=152865"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 57,
+  "area": "Execution & market structure",
+  "areaKey": "ex",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "AI agents in execution",
+  "description": "Agents choosing algos, venues and timing. Greenwich expects deterministic technology to keep running trading in 2026, with AI mostly in research and surveillance.",
+  "plainEnglish": "AI programs that choose how, where and when to trade orders. Surveys suggest firms expect the core trading systems to stay rule-based in the near term, with AI used more in research and monitoring.",
+  "example": "An agent picks which algorithm to use and when, based on market conditions.",
+  "skills": [
+   "Quant & statistics",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Greenwich market-structure trends for 2026.",
+    "url": "https://www.greenwich.com/node/158117"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Dealer or bank desk"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 58,
+  "area": "Digital assets & new venues",
+  "areaKey": "dig",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "At scale in 2026",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Blockchain intraday repo",
+  "description": "Intraday repo on J.P. Morgan's Kinexys network, settled on a permissioned blockchain.",
+  "plainEnglish": "A repo is a short loan secured by bonds. Here, banks do intraday repo on a shared blockchain so cash and collateral move at once and settlement is almost immediate, even within the day.",
+  "example": "A bank borrows cash against bonds for a few hours and returns it the same day, settled on a private blockchain.",
+  "skills": [
+   "Technology & regulation",
+   "Market microstructure"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "J.P. Morgan reports its Intraday Repo application on Kinexys has handled $300bn of trading volume.",
+    "url": "https://www.jpmorgan.com/insights/payments/wallets/blockchain-onyx-asset-tokenization"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 59,
+  "area": "Digital assets & new venues",
+  "areaKey": "dig",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Spot bitcoin & crypto ETFs",
+  "description": "Exchange-traded access to digital assets with custody handled by the issuer.",
+  "plainEnglish": "Funds listed on stock exchanges that hold actual bitcoin or other crypto assets and keep them safe for you. You buy and sell through an ordinary brokerage account without managing digital wallets yourself.",
+  "example": "Buy shares in a bitcoin ETF through your retirement account.",
+  "skills": [
+   "Technology & regulation"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "Fidelity",
+    "text": "Fidelity Wise Origin Bitcoin Fund (FBTC) is custodied by Fidelity Digital Assets, which has researched bitcoin since 2014.",
+    "url": "https://institutional.fidelity.com/advisors/investment-solutions/asset-classes/alternatives/fidelity-wise-origin-bitcoin-fund"
+   },
+   {
+    "firm": "BlackRock",
+    "text": "BlackRock says about $110bn of its assets under management are connected to digital assets.",
+    "url": "https://www.marketsmedia.com/blackrock-ishares-surpasses-6-trillion-in-assets/"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 60,
+  "area": "Digital assets & new venues",
+  "areaKey": "dig",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 2,
+  "starsBasis": "Treasury-focused tokenized money-market funds were nearing $15bn in May 2026 (Sygnum).",
+  "starsBasisUrl": "https://www.marketsmedia.com/?p=154185",
+  "name": "Tokenized MMF & Treasuries as collateral",
+  "description": "Money-market fund shares or Treasuries held as tokens and pledged as collateral around the clock.",
+  "plainEnglish": "Shares in money-market funds or Treasury bills are recorded as digital tokens. Because tokens move instantly, they can be pledged as collateral at any hour, not just business hours.",
+  "example": "A trader pledges tokenised money-market fund shares as collateral on a Sunday.",
+  "skills": [
+   "Technology & regulation",
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "Kinexys Tokenized Collateral Network completed a first collateral transaction using tokenized MMF shares. Media report a $100m-seeded onchain fund (Dec 2025) and a second fund filing (May 2026).",
+    "url": "https://www.jpmorgan.com/insights/payments/wallets/blockchain-onyx-asset-tokenization"
+   },
+   {
+    "firm": "BlackRock",
+    "text": "BlackRock's BUIDL is near $2.5bn, and BlackRock filed for two more tokenized funds on 8 May 2026.",
+    "url": "https://www.marketsmedia.com/?p=154099"
+   },
+   {
+    "firm": "Fidelity",
+    "text": "Fidelity filed an Ethereum 'OnChain' share class for its Treasury money market fund, and Fidelity International launched a tokenized fund in May 2026.",
+    "url": "https://www.theblock.co/amp/post/347637/fidelity-launches-onchain-ethereum-tracked-shares-for-treasury-money-market-fund"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 61,
+  "area": "Digital assets & new venues",
+  "areaKey": "dig",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Institutional prediction markets",
+  "description": "Kalshi says institutional volume grew from $622.7m in April to $26.3bn in October 2026. How much of that is hedging rather than speculation is unclear.",
+  "plainEnglish": "Professional firms trade on event contracts, such as whether inflation will exceed a level, either to hedge risks or to speculate. Volumes have grown fast, but it is unclear how much is hedging versus betting.",
+  "example": "A firm buys a contract that pays out if a central bank raises rates, to hedge its exposure.",
+  "skills": [
+   "Quant & statistics",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Fortune, 21 Nov 2026, citing Kalshi figures.",
+    "url": "https://fortune.com/2026/11/21/kalshi-institutional-trading-hedging/"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 62,
+  "area": "Digital assets & new venues",
+  "areaKey": "dig",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "24/7 tokenized securities trading",
+  "description": "A blockchain-based platform for around-the-clock trading of tokenized securities, announced by the NYSE.",
+  "plainEnglish": "A planned blockchain-based market where tokenised versions of stocks and other securities trade at all hours with fast settlement. It is early and depends on regulation.",
+  "example": "Trading a tokenised share of a company on a weekend.",
+  "skills": [
+   "Technology & regulation",
+   "Market microstructure"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Capco 2026 capital markets trends.",
+    "url": "https://view.ceros.com/capco/2026capitalmarketstrends"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 63,
+  "area": "Digital assets & new venues",
+  "areaKey": "dig",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Tokenized private-fund servicing",
+  "description": "Investor registers and transactions for alternative funds recorded on a permissioned chain, aimed at removing feeder-fund overhead.",
+  "plainEnglish": "Records of who owns what in private funds, and the transactions between investors, are kept on a shared blockchain instead of in separate databases. The aim is to cut paperwork and the layers of intermediary funds.",
+  "example": "An investor's stake in a private fund is recorded and transferred on a permissioned blockchain.",
+  "skills": [
+   "Technology & regulation",
+   "Reading financial statements"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "Kinexys Fund Flow, announced with J.P. Morgan Private Bank and AWM, with a broad rollout expected the following year.",
+    "url": "https://www.jpmorgan.com/payments/newsroom/kinexys-fund-flow-awm-citco-transaction"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 64,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Ratio & DuPont analysis",
+  "description": "Split return on equity into margin, asset turnover and leverage to see whether returns come from operations or from debt.",
+  "plainEnglish": "Break a company's return on shareholders' money into three parts: how much it earns per sale, how well it uses its assets, and how much debt it uses. It shows whether good returns come from the business or just from borrowing.",
+  "example": "Two companies both earn 15% on equity, but one gets there by taking on far more debt.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 65,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Cash-flow quality",
+  "description": "Compare operating cash flow with reported earnings. Persistent gaps flag aggressive accounting or weak conversion.",
+  "plainEnglish": "Compare the profit a company reports with the cash it actually brings in. If profit keeps running well above cash, accounting may be flattering the numbers or customers may not be paying.",
+  "example": "A firm reports rising profits but its cash from operations keeps falling.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 66,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Accrual & earnings-quality analysis",
+  "description": "High accruals relative to cash flow have historically preceded weaker returns, an academic result known as the accrual anomaly.",
+  "plainEnglish": "Accruals are the accounting entries that make profit differ from cash. Studies found companies with high accruals have tended to earn weaker returns afterwards, so investors avoid them.",
+  "example": "A company books big sales not yet collected in cash, so its accruals are high.",
+  "skills": [
+   "Reading financial statements",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 67,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Multiples & comparables",
+  "description": "Value a company against peers with P/E, EV/EBITDA and similar ratios. Fast, and only as good as the peer group.",
+  "plainEnglish": "Value a company by comparing it with similar ones using simple ratios such as price to earnings. It is fast and widely used, and only as good as your choice of similar companies.",
+  "example": "If similar companies trade at 15 times earnings and yours is at 10, it may be cheap.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 68,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Free-cash-flow / DCF valuation",
+  "description": "Discount forecast free cash flows to an intrinsic value. The answer depends heavily on growth and discount-rate assumptions.",
+  "plainEnglish": "Forecast the cash a business will generate and shrink each future amount back to today's value, because money later is worth less than money now. The answer depends heavily on your growth and discount-rate assumptions.",
+  "example": "Estimate cash flows for ten years, discount them, and compare the total with the share price.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 69,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Dividend discount model",
+  "description": "Value a share as the present value of its dividends. Works best for stable payers.",
+  "plainEnglish": "Value a share as the sum of the dividends you expect to receive, each shrunk back to today's money. It works best for stable companies that pay steady dividends.",
+  "example": "A utility pays a growing dividend, and you value the share by adding up those payments in today's money.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 70,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Residual income / EVA",
+  "description": "Book value plus the present value of earnings above the cost of equity. Useful where dividends and free cash flow are hard to use, such as banks and insurers.",
+  "plainEnglish": "Value a company as its book value plus the extra profit it makes above what shareholders require. It is useful where dividends and free cash flow are hard to use, such as banks and insurers.",
+  "example": "A bank earns more than its shareholders' required return, and that extra adds to its value.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 71,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Quantitative & systematic",
+  "approachKey": "quant",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Quality & dividend screens",
+  "description": "Own profitable, stable, cash-generative companies and treat dividends as a return source.",
+  "plainEnglish": "Filter for companies that are profitable, stable and generate cash, and treat dividends as part of the return. The idea is that steady, well-run firms hold up better over time.",
+  "example": "Select stocks with consistent profits, low debt and a long record of paying dividends.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 72,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Quantitative & systematic",
+  "approachKey": "quant",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Piotroski F-score & Altman Z",
+  "description": "Simple accounting scorecards for financial strength and for distress risk.",
+  "plainEnglish": "Two scorecards built from accounting numbers. One rates a company's financial strength out of nine. The other estimates how likely a company is to go bankrupt. They help screen out weak companies quickly.",
+  "example": "A company scoring high on the first and well clear of danger on the second is a safer pick.",
+  "skills": [
+   "Reading financial statements",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 73,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Forensic accounting & short selling",
+  "description": "Hunt for revenue recognition, capitalization and related-party red flags, then short or avoid the stock.",
+  "plainEnglish": "Look for signs a company is bending the rules, such as recognising revenue too early or hiding costs, and then sell the shares short or avoid them. It is detective work, and a thesis can take years to pay off.",
+  "example": "Find that a firm books sales before delivery, and short the stock.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 74,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Consensus gap & estimate revisions",
+  "description": "Trade the difference between your estimate and consensus. Revisions and estimate momentum are widely used signals.",
+  "plainEnglish": "Analysts publish forecasts, and their average is the consensus. You trade the gap between your own forecast and theirs, or follow analysts raising or cutting their numbers, since revisions often continue.",
+  "example": "You expect profits well above consensus, so you buy before results.",
+  "skills": [
+   "Reading financial statements",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 75,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Quantitative & systematic",
+  "approachKey": "quant",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Earnings-surprise drift",
+  "description": "Prices tend to keep moving in the direction of an earnings surprise for weeks afterward.",
+  "plainEnglish": "After a company reports better or worse profits than expected, its share price often keeps moving the same way for weeks. Traders try to ride that drift.",
+  "example": "A firm beats expectations and its stock keeps rising for a month.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 76,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Quantitative & systematic",
+  "approachKey": "quant",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Alternative data, with MNPI controls",
+  "description": "Card, web, app and satellite data to estimate sales before earnings. Needs vendor vetting and material non-public information controls. Hedge funds have used alternative data for years.",
+  "plainEnglish": "Use unusual information, like card spending, website traffic, app downloads or satellite photos, to estimate a company's sales before it reports. Rules require care to avoid using inside information that is not public.",
+  "example": "Counting cars in a retailer's car parks from satellite photos to forecast sales.",
+  "skills": [
+   "Quant & statistics",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Traders Magazine on AI and hedge fund research.",
+    "url": "https://www.tradersmagazine.com/am/how-ai-is-transforming-hedge-fund-investment-processes/"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 77,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "A Rutgers working paper finds hedge funds adopting generative AI earn 2-4% higher annualized abnormal returns than non-adopters.",
+  "starsBasisUrl": "https://www.business.rutgers.edu/sites/default/files/documents/generative-ai-and-asset-management.pdf",
+  "name": "AI reading of filings & earnings calls",
+  "description": "Models extract KPIs, guidance changes and risk language from filings and transcripts at scale.",
+  "plainEnglish": "Language models read thousands of reports and call transcripts and pull out key figures, changes in guidance and risk language. It saves time, though models can make mistakes.",
+  "example": "A model flags that a company's tone on a call became more cautious than last quarter.",
+  "skills": [
+   "Reading financial statements",
+   "Quant & statistics",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "LLM Suite, J.P. Morgan's in-house generative AI platform, went to employees in summer 2024.",
+    "url": "https://www.jpmorgan.com/technology/news/llmsuite-ab-award"
+   }
+  ],
+  "marketEvidence": [
+   {
+    "text": "Bloomberg Government, May 2026.",
+    "url": "https://news.bgov.com/financial-accounting/investors-companies-capitalize-on-ai-parsed-financial-filings"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 78,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "ESG integration in valuation",
+  "description": "Adjust forecasts or discount rates for material environmental, social and governance risks.",
+  "plainEnglish": "Adjust forecasts or discount rates for environmental, social and governance risks that could affect value, such as pollution fines, a weak board or labour problems.",
+  "example": "Lower a miner's value because of likely clean-up costs.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Solo"
+ },
+ {
+  "id": 79,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "Event-driven & special situations",
+  "approachKey": "event",
+  "maturity": "At scale in 2026",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Activist investing",
+  "description": "Take a stake and push management on strategy, capital allocation or governance.",
+  "plainEnglish": "Buy a meaningful stake in a company and press management or the board to change strategy, sell parts of the business, return cash, or improve governance. Campaigns are public, slow and often expensive.",
+  "example": "A fund buys 5% of a company and demands it sell an underperforming division.",
+  "skills": [
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Asset manager"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 80,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Voice & multimodal call analysis",
+  "description": "Combine transcript text with vocal delivery to gauge management confidence. A CFA Institute blog post describes one such prototype.",
+  "plainEnglish": "Analyse not only what executives say on earnings calls but how they say it, such as tone and hesitation, to gauge confidence. It is an experimental idea.",
+  "example": "A model notes a CEO sounded less confident than on past calls.",
+  "skills": [
+   "Quant & statistics",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "CFA Institute Enterprising Investor, 2026.",
+    "url": "https://rpc.cfainstitute.org/index%2Ephp/blogs/enterprising-investor/2026/can-ai-decode-what-management-says-in-earnings-call"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 81,
+  "area": "Company analysis & valuation",
+  "areaKey": "val",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Writing filings for the AI reader",
+  "description": "Some companies draft filings so AI summarizers are more likely to miss or downplay what executives don't want to highlight.",
+  "plainEnglish": "Some companies write reports so that automatic summarising tools are more likely to skip bad news. It shows how AI use by investors can change how companies communicate.",
+  "example": "Phrasing a risk in language an AI summary is unlikely to highlight.",
+  "skills": [
+   "Reading financial statements",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Bloomberg Government, May 2026.",
+    "url": "https://news.bgov.com/financial-accounting/investors-companies-capitalize-on-ai-parsed-financial-filings"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Small",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 82,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Passive, indexing & allocation",
+  "approachKey": "pass",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Investment policy statement & strategic allocation",
+  "description": "Write down objectives, constraints and the long-run asset mix before choosing any investment.",
+  "plainEnglish": "Before picking any investment, write down the goal, the risk you can stand, the time horizon and the long-run split between asset types. It is the rulebook everything else is checked against.",
+  "example": "A family fund writes: grow with inflation, never lose more than 15% in a year, hold 60% stocks.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 83,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Mean-variance optimization",
+  "description": "Pick the portfolio with the best expected return per unit of risk. Very sensitive to the inputs, so practitioners constrain it.",
+  "plainEnglish": "A mathematical way to choose the mix of assets with the best expected return for a given level of risk. It is very sensitive to the numbers you feed in, so professionals add limits to avoid extreme answers.",
+  "example": "A program tests thousands of stock and bond mixes and picks the best one for your risk level.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 84,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Performance attribution",
+  "description": "Split results into allocation, selection and interaction effects against a benchmark.",
+  "plainEnglish": "Explain why a portfolio beat or lagged its benchmark: was it the asset mix, the stock picks, or a mix of both? It tells you whether the manager's decisions added value.",
+  "example": "A fund beat its index mainly because it held more technology, not because of stock picking.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 85,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Rebalancing policy",
+  "description": "Calendar or threshold rules that bring a portfolio back to target weights.",
+  "plainEnglish": "Prices move, so a portfolio drifts away from its target mix. A rebalancing rule says when to trade back to target, either on a calendar or when weights move beyond set limits.",
+  "example": "If stocks climb from 60% to 66% of the portfolio, sell some to return to 60%.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 86,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Passive, indexing & allocation",
+  "approachKey": "pass",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Core-satellite",
+  "description": "A low-cost index core with active satellites where a manager has an edge.",
+  "plainEnglish": "Keep most of the money in cheap index funds (the core) and use smaller, actively managed pieces (satellites) only where you believe a manager has an edge.",
+  "example": "80% in a global index fund, 20% split between two specialist managers.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 87,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Value at Risk & stress testing",
+  "description": "Estimate the loss that won't be exceeded at a confidence level, then use stress scenarios for what VaR misses.",
+  "plainEnglish": "Value at Risk estimates the most you should expect to lose in a day or week under normal conditions, to a stated confidence. Stress tests ask what would happen in extreme events that the estimate does not cover.",
+  "example": "A 95% daily VaR of 2 million means a loss above that is expected on about one day in twenty.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 88,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Risk budgeting",
+  "description": "Allocate risk, not just capital, across managers and strategies.",
+  "plainEnglish": "Decide how much risk each manager or strategy may use, then spend that risk where you expect the best reward, instead of dividing only capital.",
+  "example": "Give a low-risk bond manager a small risk budget and an equity manager a larger one.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 89,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Factor risk models",
+  "description": "Decompose portfolio risk into factor exposures such as market, size, value and sector, to see what you really own.",
+  "plainEnglish": "Break a portfolio's risk into broad drivers such as the market, company size, value, industry and so on. It shows what you really own beneath the individual holdings.",
+  "example": "Discover your 'diversified' portfolio is mostly a bet on technology and growth stocks.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 90,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Passive, indexing & allocation",
+  "approachKey": "pass",
+  "maturity": "At scale in 2026",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Total portfolio approach & portable alpha",
+  "description": "Judge every position by its contribution to the whole portfolio, and layer alpha on top of cheap beta.",
+  "plainEnglish": "Judge every position by how it helps or hurts the whole portfolio. Portable alpha means earning skill-based returns in one place and layering them on cheap market exposure from another, using derivatives.",
+  "example": "Hold index futures for market exposure and invest the rest of the cash with a skilled manager.",
+  "skills": [
+   "Quant & statistics",
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "AQR",
+    "text": "AQR argues portable alpha, viewed through a total portfolio approach, can improve returns while helping liquidity and fees (Aug 2026).",
+    "url": "https://www.aqr.com/Insights/Research"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 91,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Tail-risk hedging",
+  "description": "Pay a steady cost for protection against rare, large losses, with options or trend strategies.",
+  "plainEnglish": "Pay a regular cost for protection that pays off only in rare, severe market falls, using options or similar strategies. Most years the protection costs money and pays nothing.",
+  "example": "Buy cheap put options that gain a lot only if the market crashes.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Pension, insurer or sovereign",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 92,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Crowding & leverage monitoring",
+  "description": "Track how many funds hold the same positions and how levered they are. Goldman's prime book showed record hedge fund gross leverage of 292.8% in December 2025, and crowded tech trades unwound in 2026.",
+  "plainEnglish": "Track how many funds hold the same positions and how much borrowed money they use. When crowded trades reverse, everyone tries to sell at once, which makes the fall worse.",
+  "example": "Notice many hedge funds own the same technology stocks with high borrowing, and cut your own exposure.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Goldman Sachs prime data, Dec 2025 (secondary report).",
+    "url": "https://markets.financialcontent.com/stocks/article/marketminute-2026-1-7-the-alpha-renaissance-goldman-sachs-reports-record-hedge-fund-gains-in-2025"
+   },
+   {
+    "text": "Goldman note on quant funds, July 2026 (secondary report).",
+    "url": "https://www.interactivebrokers.com/campus/traders-insight/securities/stocks/ai-trade-unwind-hands-quant-funds-their-worst-run-since-august/"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 93,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Cradle",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Public-private portfolio integration",
+  "description": "Clients expect consistent reporting and risk management across public and private holdings as the two markets converge.",
+  "plainEnglish": "Investors increasingly hold both listed investments and private ones. This work aims for one consistent view of risk and reporting across both, even though private assets are valued less often.",
+  "example": "Report a pension fund's stocks, bonds and private equity together in one risk view.",
+  "skills": [
+   "Economics & rates",
+   "Reading financial statements"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Infosys, Top trends reshaping capital markets in 2026.",
+    "url": "https://www.infosys.com/iki/videos/top-trends-reshaping2026-capital-markets.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 94,
+  "area": "Derivatives & hedging overlays",
+  "areaKey": "der",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Futures hedges (beta & duration)",
+  "description": "Use futures to cut equity beta or change bond duration quickly and cheaply.",
+  "plainEnglish": "Futures are agreements to buy or sell at a set price later. Using them, a manager can quickly cut market exposure or change a bond portfolio's rate sensitivity without selling the holdings, and at low cost.",
+  "example": "Sell stock-index futures to reduce market risk for a few weeks without selling any shares.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 95,
+  "area": "Derivatives & hedging overlays",
+  "areaKey": "der",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Interest-rate swaps",
+  "description": "Exchange fixed for floating payments to change duration or lock in funding costs.",
+  "plainEnglish": "Two parties swap interest payments: one pays a fixed rate, the other pays a floating rate. It lets institutions change how sensitive they are to interest rates or lock in borrowing costs without trading the underlying loans.",
+  "example": "A company with floating-rate debt swaps into paying a fixed rate.",
+  "skills": [
+   "Derivatives & volatility",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 96,
+  "area": "Derivatives & hedging overlays",
+  "areaKey": "der",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Protective puts & collars",
+  "description": "Buy downside protection and fund it by selling upside.",
+  "plainEnglish": "A put option gives you the right to sell at a set price, so it limits losses on something you own. A collar pays for it by also selling a call option, which caps gains.",
+  "example": "Own a stock at 100, buy a put at 90 to limit losses, and sell a call at 115 to pay for it.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 97,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Option spreads & straddles",
+  "description": "Express a view on direction or volatility with a defined payoff.",
+  "plainEnglish": "Combine several options to get a payoff you choose: a spread bets on direction with limited cost and limited profit, a straddle profits from a big move in either direction.",
+  "example": "Buy a call and a put at the same price to profit if the stock moves a lot, up or down.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 98,
+  "area": "Derivatives & hedging overlays",
+  "areaKey": "der",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "At scale in 2026",
+  "stars": 2,
+  "starsBasis": "Buffer ETFs held about $87bn at end-November 2025 (ETFdb), small beside the $16tn US ETF market.",
+  "starsBasisUrl": "https://etfdb.com/news/2025/12/15/buffer-etfs-claim-place-advisor-portfolios/",
+  "name": "Buffer / defined-outcome ETFs",
+  "description": "Option structures that cap upside in return for a stated downside buffer over a set period. Derivative-income ETFs took in about $58bn over the 12 months to Q1 2026.",
+  "plainEnglish": "Funds that use options so that, over a set period, they absorb a stated amount of loss (the buffer) in return for a cap on gains. The result is known in advance if you hold to the end.",
+  "example": "A fund protects against the first 10% of market losses over a year but caps gains at 12%.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "Goldman Sachs",
+    "text": "Goldman closed its Innovator acquisition on 2 April 2026, adding about $31bn in defined-outcome ETF assets across 171 funds.",
+    "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/goldman-sachs-completes-acquisition-of-innovator-capital-management"
+   }
+  ],
+  "marketEvidence": [
+   {
+    "text": "Morningstar data via Yahoo Finance.",
+    "url": "https://finance.yahoo.com/markets/options/articles/direxion-heads-direction-income-etfs-040200348.html"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 99,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "Risk.net: equity dispersion has been near record levels in 2026, with realised spreads 'almost unprecedented'.",
+  "starsBasisUrl": "https://www.risk.net/markets/7963053/real-money-investors-cash-in-as-dispersion-nears-record-levels",
+  "name": "Dispersion & correlation trading",
+  "description": "Sell index volatility and buy single-stock volatility, or the reverse, to trade implied correlation. Often built with variance or volatility swaps.",
+  "plainEnglish": "Bet on whether stocks in an index move together or apart. You sell the index's volatility and buy its stocks' volatility (or the reverse). It profits if individual stocks swing more than the index as a whole.",
+  "example": "Sell options on the index and buy options on its biggest stocks.",
+  "skills": [
+   "Derivatives & volatility",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Risk.net: real-money investors using dispersion as a relative-value strategy in 2026.",
+    "url": "https://www.risk.net/markets/7963053/real-money-investors-cash-in-as-dispersion-nears-record-levels"
+   },
+   {
+    "text": "Risk.net: variance swaps and dispersion trades have long been popular with hedge funds and prop desks.",
+    "url": "https://risk.net/node/1498090"
+   }
+  ],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 100,
+  "area": "Derivatives & hedging overlays",
+  "areaKey": "der",
+  "approach": "Income & carry",
+  "approachKey": "carry",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Box-spread income & autocallable ETFs",
+  "description": "Nasdaq's taxonomy now lists autocallable and box-spread income ETFs alongside covered calls and put-writes.",
+  "plainEnglish": "Newer income products built from options. Box spreads act like a loan at a fixed rate. Autocallable notes pay a high coupon and can be redeemed early depending on how an index performs. The payoffs are complex.",
+  "example": "An ETF that holds notes paying a high coupon unless the index falls past a set level.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Nasdaq special report on options ETFs, Feb 2026.",
+    "url": "https://www.nasdaq.com/docs/index/nasdaq-special-report"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Small team"
+ },
+ {
+  "id": 101,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "My judgment. The 2026 Journal of Financial Stability paper on deep hedging calls BS the most commonly used framework for option pricing and hedging.",
+  "starsBasisUrl": "https://pure.au.dk/ws/files/457136710/1-s2.0-S1572308926000379-main.pdf",
+  "name": "Black-Scholes-Merton pricing",
+  "description": "Price a European option from spot, strike, time, rate, dividend yield and one volatility input, assuming lognormal prices, constant volatility and continuous hedging. Real markets break those assumptions (jumps, skew, costs), so desks use it mainly as a quoting language: the market quotes implied volatility, and BSM converts it to a price.",
+  "plainEnglish": "A famous formula that gives a fair price for a basic option from the stock price, strike, time left, interest rate and expected volatility. It assumes smooth price moves, which real markets break, so traders mostly use it as a common language for quoting prices.",
+  "example": "Quote an option as 'sixteen vol' and let the formula convert that to a price.",
+  "skills": [
+   "Derivatives & volatility",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 102,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Binomial trees & put-call parity",
+  "description": "Value options step by step on a price tree, which handles early exercise (American options) and discrete dividends. Put-call parity ties calls, puts, the stock and a bond together, and flags mispricing when it breaks.",
+  "plainEnglish": "A tree breaks time into small steps where the price can go up or down, and works backwards to value the option. It handles options that can be exercised early. Put-call parity is a rule tying call, put, stock and cash prices together.",
+  "example": "A step-by-step tree prices an American option that can be exercised any day.",
+  "skills": [
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 103,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Greeks & delta-gamma-vega hedging",
+  "description": "Measure a book by its sensitivities: delta (price), gamma (change in delta), vega (volatility), theta (time decay), rho (rates). Market makers keep delta near zero and manage gamma and vega within limits.",
+  "plainEnglish": "The Greeks measure how an option's value changes when something changes: the stock price (delta), how fast delta changes (gamma), volatility (vega), and time passing (theta). Traders keep these within limits.",
+  "example": "A trader sells stock to offset the delta of options they hold, so small moves do not change their position.",
+  "skills": [
+   "Derivatives & volatility",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "Jane Street",
+    "text": "Jane Street's reported 17% of the US retail options market makes risk management of this kind central to its business.",
+    "url": "https://hedgeweek.com/news/jane-street-captures-17-of-us-retail-options-market-as-trading-revenues-surge"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 104,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Implied vs realised volatility",
+  "description": "Compare what options price in (implied volatility) with what the market then delivers (realised). On average implied has run above realised, which is the premium that option sellers collect and option buyers pay.",
+  "plainEnglish": "Implied volatility is the swings that option prices say to expect. Realised volatility is what actually happens. On average implied has been higher, which is the extra that people pay for protection and that option sellers collect.",
+  "example": "Options price 20% volatility, but the market then moves like 15%, so sellers profit.",
+  "skills": [
+   "Derivatives & volatility",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 105,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Volatility surface, skew & local / stochastic vol",
+  "description": "Implied volatility varies by strike and expiry, so dealers fit a whole surface. Local-volatility, Heston and SABR models match that surface and price exotics consistently with vanilla quotes. Skew (puts costing more than calls) is the visible sign.",
+  "plainEnglish": "Option prices imply different volatility for different strike prices and dates, drawn as a surface. Typically downside protection is dearer (skew). Dealers fit models to this surface so they can price unusual options consistently.",
+  "example": "Put options far below today's price cost more than equally far above, shown on the surface.",
+  "skills": [
+   "Derivatives & volatility",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 106,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "Cboe: SPX 0DTE averaged 2.3M contracts a day in 2025, 59% of SPX volume, and hit a record 66.2% in July 2026.",
+  "starsBasisUrl": "https://www.cboe.com/insights/posts/the-state-of-the-options-industry-2025",
+  "name": "0DTE & short-dated index options",
+  "description": "Options that expire the same day, now a large share of index flow. Gamma is huge and decay is fast, so they work as intraday direction bets, income sales or event hedges. Hedging them is hard because the delta moves within hours.",
+  "plainEnglish": "Options that expire the same day. They are cheap, move fast, and are now a big share of index options trading. They suit short-term bets, income selling or event hedging, but are hard to hedge because things change within hours.",
+  "example": "Buy a call that expires this afternoon on a bet that the market will rise after a data release.",
+  "skills": [
+   "Derivatives & volatility",
+   "Market microstructure"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "OCC and Cboe via Traders Magazine: 0DTE was 24.1% of all US listed options volume in 2025, up from 21.5% in 2024.",
+    "url": "https://www.tradersmagazine.com/departments/options/vol-report-0dte-flex-options-are-2025-heroes/"
+   },
+   {
+    "text": "Cboe Q3 2026: market-wide 0DTE hit a record 24.2M contracts a day, about 36% of options volume, and 56% of index options flow.",
+    "url": "https://www.cboe.com/insights/posts/state-of-the-options-industry-q-3-2026-volume-growth-concentrated-in-index-and-etf-options"
+   },
+   {
+    "text": "Cboe Q2 2026: SPX 0DTE volume has nearly tripled since early 2024 while average trade size has fallen.",
+    "url": "https://www.cboe.com/insights/posts/state-of-the-options-industry-options-market-continued-to-break-records-in-q-2-2026"
+   },
+   {
+    "text": "Cboe, July 2026: SPX 0DTE reached a record 66.2% of SPX volume.",
+    "url": "https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights"
+   }
+  ],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 107,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Income & carry",
+  "approachKey": "carry",
+  "maturity": "At scale in 2026",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Short-volatility carry via QIS",
+  "description": "Systematic sale of options on rules-based indices that try to harvest the implied-versus-realised gap while limiting the tail loss, packaged by banks as quant investment strategies.",
+  "plainEnglish": "Banks package rule-based strategies that systematically sell options to earn the gap between expected and actual volatility, with safeguards to limit big losses. They are sold to funds as ready-made indices.",
+  "example": "A bank offers an index that sells options each month and adds a small crash hedge.",
+  "skills": [
+   "Derivatives & volatility",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Risk.net: hedge funds piling into short-vol QIS options, described as a new twist on capturing the vol premium.",
+    "url": "https://www.risk.net/markets/7960265/hedge-funds-pile-into-short-volatility-qis-options"
+   }
+  ],
+  "whoCanDoIt": [
+   "Hedge fund or prop firm",
+   "Asset manager"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 108,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "At scale in 2026",
+  "stars": 2,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Variance & volatility swaps",
+  "description": "Trade realised variance (or volatility) directly against a fixed strike, with no delta hedging needed. Used by hedge funds and dealers to take pure volatility views, and as the building block of dispersion trades.",
+  "plainEnglish": "Contracts that pay depending on how much a market actually moves, relative to a fixed level agreed in advance. They give a clean volatility bet with no need to hedge continuously.",
+  "example": "Agree that you will receive money if the market moves more than 18% volatility over three months.",
+  "skills": [
+   "Derivatives & volatility",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Risk.net: variance swaps and dispersion trades have been very popular with hedge funds and prop desks, and losses in spikes have been large.",
+    "url": "https://risk.net/node/1498090"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 109,
+  "area": "Options pricing & volatility",
+  "areaKey": "opt",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Deep hedging (machine-learned hedging)",
+  "description": "Train a neural network to choose hedge ratios directly, with transaction costs and risk limits built in, instead of using BSM deltas. Early, but studied widely and being built inside at least one large dealer.",
+  "plainEnglish": "Instead of using formulas to decide how to hedge an option position, train a neural network on simulated markets to choose hedges directly, including trading costs. It is early and being built at large banks.",
+  "example": "A trained network decides how much stock to buy or sell each hour to hedge a large options book.",
+  "skills": [
+   "Quant & statistics",
+   "Technology & regulation",
+   "Derivatives & volatility"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "J.P. Morgan",
+    "text": "Risk.net reports JP Morgan quants are building 'deep hedging 2.0', an ML engine that learns to hedge any book of options.",
+    "url": "https://www.risk.net/7951501"
+   }
+  ],
+  "marketEvidence": [
+   {
+    "text": "Buehler et al. introduced deep hedging for portfolios of derivatives with frictions such as costs and liquidity limits.",
+    "url": "https://arxiv.org/pdf/1802.03042"
+   },
+   {
+    "text": "HEC Montreal: deep hedging using implied-volatility-surface information outperformed conventional delta hedging, more so with transaction costs.",
+    "url": "https://arxiv.org/html/2407.21138v2"
+   },
+   {
+    "text": "Journal of Financial Stability 2026 applies deep RL to hedging 0DTE options.",
+    "url": "https://pure.au.dk/ws/files/457136710/1-s2.0-S1572308926000379-main.pdf"
+   }
+  ],
+  "whoCanDoIt": [
+   "Dealer or bank desk",
+   "Hedge fund or prop firm"
+  ],
+  "capital": "Large",
+  "data": "High",
+  "team": "Large team"
+ },
+ {
+  "id": 110,
+  "area": "Pricing models & credit math",
+  "areaKey": "cm",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Cost-of-carry pricing for forwards & futures",
+  "description": "Fair forward price equals spot plus financing and storage, minus income. When futures drift from that value, arbitrageurs trade the basis, which is also how index and Treasury futures stay tied to cash markets.",
+  "plainEnglish": "The fair price for delivery later equals today's price plus the cost of holding the asset until then (interest, storage), minus any income it pays. If a futures price strays from that, traders step in to close the gap.",
+  "example": "If gold costs 2,000 today and holding it for a year costs 4% in interest, the one-year future should be near 2,080.",
+  "skills": [
+   "Derivatives & volatility",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 111,
+  "area": "Pricing models & credit math",
+  "areaKey": "cm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Duration, convexity & key-rate durations",
+  "description": "Estimate a bond's price change for a yield move, then correct for curvature. Key-rate durations show which part of the curve a position is exposed to. The standard risk language on every fixed-income desk.",
+  "plainEnglish": "Duration estimates how much a bond's price changes for a small change in interest rates. Convexity improves that estimate for bigger moves. Key-rate durations show which part of the yield curve you are exposed to.",
+  "example": "A bond with duration 7 loses about 7% if rates rise one percentage point.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 112,
+  "area": "Pricing models & credit math",
+  "areaKey": "cm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Term-structure models (Vasicek, CIR, Hull-White)",
+  "description": "Model how interest rates move over time so that bonds, swaptions and callable bonds can be priced consistently and risk can be simulated.",
+  "plainEnglish": "Mathematical models of how interest rates move over time. They let banks price bonds and options on rates consistently and simulate future rate paths to test risk.",
+  "example": "A bank uses a model to value an option on future interest rates.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 113,
+  "area": "Pricing models & credit math",
+  "areaKey": "cm",
+  "approach": "Relative value & arbitrage",
+  "approachKey": "rv",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Option-adjusted spread & callable / MBS analytics",
+  "description": "Strip the value of embedded options (calls, prepayments) out of a bond's spread to compare it fairly with others. Essential for mortgage-backed securities and callable corporates.",
+  "plainEnglish": "Some bonds can be repaid early by the issuer or by homeowners. This method strips out the value of that option so you can compare bonds' true extra yield fairly. It is key for mortgage bonds.",
+  "example": "Compare a callable bond with a normal one after adjusting for the issuer's right to repay early.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 114,
+  "area": "Pricing models & credit math",
+  "areaKey": "cm",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Structural & reduced-form credit models",
+  "description": "Merton-style models treat equity as an option on the firm's assets, so leverage and asset volatility drive default risk. Reduced-form models use observed spreads to back out default intensity.",
+  "plainEnglish": "Two ways to estimate default risk. Structural models treat a company's shares as an option on its assets, so debt and volatility drive default risk. Reduced-form models infer the chance of default from market spreads.",
+  "example": "A model estimates a firm's default chance from how close its assets are to the amount of debt it owes.",
+  "skills": [
+   "Reading financial statements",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 115,
+  "area": "Pricing models & credit math",
+  "areaKey": "cm",
+  "approach": "Fundamental & valuation",
+  "approachKey": "fund",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Securitisation & tranche analysis",
+  "description": "Read the waterfall, credit enhancement and collateral behind ABS, CMBS and CLO tranches to see who is hit first when losses arrive.",
+  "plainEnglish": "Loans are bundled and sliced into layers called tranches. Losses hit the lowest layer first. The analysis reads how the cash flows are split and how much protection each layer has.",
+  "example": "In a pool of loans, the bottom tranche takes the first losses, and the top tranche is paid first.",
+  "skills": [
+   "Reading financial statements",
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "High",
+  "team": "Small team"
+ },
+ {
+  "id": 116,
+  "area": "Pricing models & credit math",
+  "areaKey": "cm",
+  "approach": "Hedging & volatility",
+  "approachKey": "hedge",
+  "maturity": "At scale in 2026",
+  "stars": 4,
+  "starsBasis": "ISDA: total CDS trading hit a record $41.8tn in 2025, with CDX.NA.IG and iTraxx Europe about three quarters of index activity.",
+  "starsBasisUrl": "https://www.isda.org/a/Pa0iE/CDS-Market-Dynamics-Five-Years-of-Activity-and-a-Record-2025.pdf",
+  "name": "CDS & credit-index trading (CDX, iTraxx)",
+  "description": "Buy or sell default protection on one name or a basket. Index CDS is the quick way to hedge or express a broad credit view. Single-name activity is thinner and concentrated in a few contracts.",
+  "plainEnglish": "A credit default swap is insurance against a company defaulting. You pay a regular fee and receive money if it defaults. Index versions cover a basket of companies and are the quick way to hedge or bet on overall credit risk.",
+  "example": "Buy protection on an index of 125 companies to hedge a portfolio of corporate bonds.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "ISDA Q1 2026: index credit derivatives traded notional rose 39.8%, driven by CDX IG.",
+    "url": "https://www.isda.org/?p=1241123"
+   },
+   {
+    "text": "LCH CDSClear Q1 2026: CDX and iTraxx average daily volume of US$18.9bn, up 15% on the year.",
+    "url": "https://www.lseg.com/content/dam/post-trade/en_us/documents/lch/resources/lch-cdsclear-q1-2026-highlights.pdf"
+   },
+   {
+    "text": "Risk.net: a few AI-related names drove much of the recent single-name CDS volume.",
+    "url": "https://www.risk.net/node/7965307"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Dealer or bank desk",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Large",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 117,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Market efficiency & behavioural finance",
+  "description": "The efficient-market debate decides whether active management can pay. Behavioural finance catalogues biases (loss aversion, overconfidence, herding) that explain anomalies and client mistakes. Used in client advice as much as in trading.",
+  "plainEnglish": "The efficient-market idea says prices already reflect available information, making consistent outperformance hard. Behavioural finance studies the mental biases, such as overconfidence and herding, that push people and prices away from that ideal.",
+  "example": "Investors sell winners too early and hold losers too long because of how loss feels.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 118,
+  "area": "Portfolio construction & risk",
+  "areaKey": "pm",
+  "approach": "Risk & portfolio construction",
+  "approachKey": "risk",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Black-Litterman & views-based allocation",
+  "description": "Start from market-implied returns and tilt them toward your views with a stated confidence, which avoids the extreme weights that plain mean-variance optimisation produces.",
+  "plainEnglish": "Start from what the market's own prices imply, then adjust gently toward your own views, weighted by how confident you are. It avoids the wild portfolios that simple optimisers often produce.",
+  "example": "Tilt a portfolio a little towards Europe because you are somewhat confident it will outperform.",
+  "skills": [
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Asset manager",
+   "Hedge fund or prop firm",
+   "Pension, insurer or sovereign"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 119,
+  "area": "Wealth, retirement & tax",
+  "areaKey": "wlt",
+  "approach": "Planning & advice",
+  "approachKey": "plan",
+  "maturity": "Foundational",
+  "stars": 5,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Target-date glide paths",
+  "description": "Shift from stocks to bonds as a retirement date approaches.",
+  "plainEnglish": "A retirement fund that starts with mostly stocks when you are young and gradually shifts toward bonds as your chosen retirement year nears. It automates reducing risk with age.",
+  "example": "A 2050 fund is mostly stocks today and becomes more bond-heavy as 2050 approaches.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 120,
+  "area": "Wealth, retirement & tax",
+  "areaKey": "wlt",
+  "approach": "Planning & advice",
+  "approachKey": "plan",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Goal-based planning",
+  "description": "Fund each goal with its own time horizon and risk level.",
+  "plainEnglish": "Give each financial goal its own pot with its own time horizon and risk level, such as a house in five years versus retirement in thirty. It makes it easier to stay invested because each pot has a purpose.",
+  "example": "Keep house savings in safe bonds and retirement savings in stocks.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 121,
+  "area": "Wealth, retirement & tax",
+  "areaKey": "wlt",
+  "approach": "Planning & advice",
+  "approachKey": "plan",
+  "maturity": "Foundational",
+  "stars": 4,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Withdrawal & sequence-risk planning",
+  "description": "Choose spending rules that survive a bad run of returns early in retirement.",
+  "plainEnglish": "In retirement, bad returns early on can drain savings even if average returns are fine. Planning picks spending rules and cash buffers designed to survive a bad start.",
+  "example": "Keep two years of spending in cash so you need not sell stocks during a crash.",
+  "skills": [
+   "Economics & rates",
+   "Quant & statistics"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 122,
+  "area": "Wealth, retirement & tax",
+  "areaKey": "wlt",
+  "approach": "Planning & advice",
+  "approachKey": "plan",
+  "maturity": "Foundational",
+  "stars": 3,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "Asset location & tax-loss harvesting",
+  "description": "Hold tax-inefficient assets in sheltered accounts and realize losses to offset gains.",
+  "plainEnglish": "Put investments that create a lot of taxable income in tax-sheltered accounts, and sell losing holdings to offset taxable gains elsewhere. It improves after-tax returns without changing risk much.",
+  "example": "Hold bonds in a pension account and shares in a taxable one, and sell a loser to offset a gain.",
+  "skills": [
+   "Economics & rates"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager"
+  ],
+  "capital": "Small",
+  "data": "Low",
+  "team": "Solo"
+ },
+ {
+  "id": 123,
+  "area": "Wealth, retirement & tax",
+  "areaKey": "wlt",
+  "approach": "Passive, indexing & allocation",
+  "approachKey": "pass",
+  "maturity": "At scale in 2026",
+  "stars": 3,
+  "starsBasis": "Cerulli: direct indexing reached $864.3bn at end-2024 and was projected to pass $1tn in 2026.",
+  "starsBasisUrl": "https://www.investmentnews.com/practice-management/direct-indexing-reshapes-tax-efficient-investing/265439",
+  "name": "Direct indexing",
+  "description": "Own the index's stocks directly in a personal account to harvest losses and customize exposures.",
+  "plainEnglish": "Instead of buying one index fund, own the index's individual stocks yourself in your account. It lets you sell losers for tax benefits and avoid or tilt away from certain companies, at the cost of more complexity.",
+  "example": "Own 300 of the 500 stocks in an index and sell the ones that fall to reduce your tax bill.",
+  "skills": [
+   "Quant & statistics",
+   "Economics & rates"
+  ],
+  "firmEvidence": [
+   {
+    "firm": "Morgan Stanley (Parametric)",
+    "text": "Morgan Stanley's Parametric managed about 250,000 accounts and over $680bn at 31 March 2026, including direct indexing and tax-managed SMAs.",
+    "url": "https://www.morganstanley.com/im/en-us/individual-investor/insights/press-release/tom-lee-in-financial-services-review.html"
+   }
+  ],
+  "marketEvidence": [],
+  "whoCanDoIt": [
+   "Individual or small shop",
+   "Asset manager"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ },
+ {
+  "id": 124,
+  "area": "Wealth, retirement & tax",
+  "areaKey": "wlt",
+  "approach": "New technology & venues",
+  "approachKey": "new",
+  "maturity": "Cradle",
+  "stars": 1,
+  "starsBasis": "",
+  "starsBasisUrl": "",
+  "name": "AI-personalised portfolios",
+  "description": "Bespoke interfaces and curated market intelligence aimed at individual investors.",
+  "plainEnglish": "Services that use AI to tailor portfolios, explanations and market information to each individual investor. Rules on suitability, explainability and data privacy still apply.",
+  "example": "An app builds you a portfolio from a chat about your goals and explains each choice.",
+  "skills": [
+   "Quant & statistics",
+   "Technology & regulation"
+  ],
+  "firmEvidence": [],
+  "marketEvidence": [
+   {
+    "text": "Pepperstone, trends set to reshape trading.",
+    "url": "https://pepperstone.com/en/insights/market-analysis/equities/the-future-of-markets-10-trends-set-to-reshape-trading-in-2027"
+   }
+  ],
+  "whoCanDoIt": [
+   "Asset manager"
+  ],
+  "capital": "Moderate",
+  "data": "Medium",
+  "team": "Small team"
+ }
+]

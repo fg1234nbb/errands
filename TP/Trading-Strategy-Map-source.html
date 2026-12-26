@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading strategy map</title>
+<meta name="claude:search" content="A filterable map of about 125 trading and investment methods across asset classes and cross-asset tools such as company valuation, portfolio construction, options pricing, derivatives and wealth planning. Each method has a star rating for how common it is, a maturity column (foundational, at scale, cradle), tags for firms known to do it such as J.P. Morgan, Goldman Sachs, BlackRock and Fidelity, and sources. Also called a strategy landscape or CFA strategy taxonomy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: groups of rows (asset classes, then cross-asset tools) down the side, maturity across the top, one chip per method. Tier = one blue ramp, dark = established. Cradle chips also get a dashed edge so tier never relies on color alone. Stars = commonness. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#14181f; --ink2:#566070; --line:#d8dee7;
+  --t1:#0e3d7e; --t2:#2370cd; --t3:#84b9f3; --link:#1757ac;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1319; --surface:#171c24; --ink:#e8ecf2; --ink2:#9aa4b2; --line:#2a313c;
+  --t1:#84b9f3; --t2:#338ced; --t3:#1b64be; --link:#84b9f3; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1319; --surface:#171c24; --ink:#e8ecf2; --ink2:#9aa4b2; --line:#2a313c;
+  --t1:#84b9f3; --t2:#338ced; --t3:#1b64be; --link:#84b9f3; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--font-body)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1320px;margin:0 auto;padding:24px 16px 32px}
+h1{font:600 26px/1.15 var(--font-body);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+.lede{color:var(--ink2);margin:0;max-width:82ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;font:500 12px var(--font-mono);color:var(--ink2)}
+.stats b{color:var(--ink);font-weight:500}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:18px 0 8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.bar .lbl{font:500 11px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.fld{display:inline-flex;align-items:center;gap:6px}
+.tog{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px 10px;border-radius:6px;font:inherit;cursor:pointer;min-height:30px}
+.tog[aria-pressed="false"]{opacity:.5}
+.tog:focus-visible,.chip:focus-visible,select:focus-visible,a:focus-visible,.view button:focus-visible{outline:2px solid var(--t2);outline-offset:2px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sw.t1{background:var(--t1)}.sw.t2{background:var(--t2)}.sw.t3{background:var(--t3);outline:1px dashed var(--ink2);outline-offset:-1px}
+.fp{font:500 10px var(--font-mono);border:1px solid var(--ink);border-radius:4px;padding:0 4px;line-height:15px;letter-spacing:.03em;white-space:nowrap}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-height:30px;max-width:210px}
+.spacer{flex:1}
+.view{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.view button{border:0;background:transparent;color:var(--ink2);font:inherit;padding:5px 12px;cursor:pointer;min-height:30px}
+.view button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.key{margin:0 0 12px;color:var(--ink2);font-size:12px;max-width:110ch}
+.key b{color:var(--ink);font-weight:500}
+.grid{display:grid;grid-template-columns:160px repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.colh{padding:12px 12px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
+.colh .nm{display:flex;align-items:center;gap:8px;font-weight:600}
+.colh .sub{color:var(--ink2);font-size:12px;margin-top:2px}
+.grp{grid-column:1/-1;padding:8px 12px;background:var(--bg);border-top:1px solid var(--line);font:500 11px var(--font-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink2)}
+.rowh{padding:12px;border-top:1px solid var(--line);font-weight:600;font-size:13px;background:var(--bg)}
+.rowh small{display:block;font-weight:400;color:var(--ink2);font-size:11px;margin-top:2px}
+.cell{padding:10px;border-top:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:6px;text-align:left;font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:4px 8px;min-height:30px;cursor:pointer;transition:opacity .12s}
+.chip.t1{--c:var(--t1)}.chip.t2{--c:var(--t2)}.chip.t3{--c:var(--t3);border-style:dashed;border-left-style:solid}
+.chip:hover{border-color:var(--ink2);border-left-color:var(--c)}
+.chip[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.chip.dim{opacity:.18}
+.st{font:400 12px/1 var(--font-body);letter-spacing:-.04em;color:var(--ink2);white-space:nowrap}
+.none{color:var(--ink2);font-size:12px;font-style:italic;padding:6px 2px}
+.detail{position:sticky;bottom:0;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c,var(--ink));border-radius:8px;padding:14px 16px;max-height:46vh;overflow:auto;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.detail h2{font:600 17px/1.2 var(--font-body);margin:0 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:500 11px var(--font-mono);color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.meta .st{font-size:13px;color:var(--ink)}
+.detail p{margin:0 0 8px;max-width:84ch}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.skills span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--ink2)}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-top:8px}
+.ev{padding:8px 10px;background:var(--bg);border-radius:6px;font-size:13px}
+.ev b{font:500 11px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);display:block;margin-bottom:2px}
+.ev a,.foot a{color:var(--link)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);position:sticky;top:0;background:var(--surface)}
+.foot{margin-top:18px;color:var(--ink2);font-size:12px;max-width:105ch}
+.foot p{margin:0 0 6px}
+.treetools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 8px;color:var(--ink2);font-size:12px}
+.treetools button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:4px 10px;border-radius:6px;font:inherit;font-size:12px;cursor:pointer;min-height:28px}
+.treetools button:hover{border-color:var(--ink2)}
+.treewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px}
+.tree{display:block;min-width:900px;width:100%;max-width:1080px;height:auto}
+.tree .lk{fill:none;stroke:var(--line);stroke-width:1.5}
+.tree .lk.on{stroke:var(--link);stroke-width:2.4}
+.tree .nd{cursor:pointer;outline:none}
+.tree .nd rect.bx{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.tree .nd.l1 rect.bx{fill:var(--ink);stroke:var(--ink)}
+.tree .nd.l2 rect.bx{fill:var(--surface);stroke:var(--ink2)}
+.tree .nd.t3 rect.bx{stroke-dasharray:4 3}
+.tree .nd:hover rect.bx{stroke:var(--ink)}
+.tree .nd:focus-visible rect.bx{stroke:var(--t2);stroke-width:3}
+.tree .nd.sel rect.bx{stroke:var(--link);stroke-width:2.6;stroke-dasharray:none}
+.tree .nd.l1.sel rect.bx{stroke:var(--link);stroke-width:3}
+.tree .nd.dim{opacity:.2}
+.tree .tb.t1{fill:var(--t1)}.tree .tb.t2{fill:var(--t2)}.tree .tb.t3{fill:var(--t3)}
+.tree text{font:400 12.5px var(--font-body);fill:var(--ink);pointer-events:none}
+.tree .l1 text{fill:var(--bg);font-weight:600;font-size:13px}
+.tree .l2 text{font-weight:500}
+.tree text.ct{font:500 11px var(--font-mono);fill:var(--ink2)}
+.tree .l1 text.ct{fill:var(--bg);opacity:.75}
+.tree text.ch{font-size:11px;fill:var(--ink2)}
+.tree .l1 text.ch{fill:var(--bg)}
+.tree text.gh{font:500 10.5px var(--font-mono);letter-spacing:.07em;text-transform:uppercase;fill:var(--ink2)}
+.tree text.tstar{font:400 12px var(--font-body);letter-spacing:-.04em;fill:var(--ink2);text-anchor:end}
+.tree .fpt rect{fill:none;stroke:var(--ink);stroke-width:1}
+.tree .fpt text{font:500 9.5px var(--font-mono);fill:var(--ink);text-anchor:middle}
+.pbm{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 9px;margin:0 6px 6px 0;cursor:pointer}
+.pbm:hover{border-color:var(--ink2)}
+.pbm .st{margin-left:4px}
+.pblist{margin:6px 0 2px}
+.note{color:var(--ink2);font-size:12px;margin:8px 0 0!important}
+.search{position:relative;margin:16px 0 0}
+.search svg{position:absolute;left:11px;top:11px;width:17px;height:17px;stroke:var(--ink2);fill:none;stroke-width:2;pointer-events:none}
+.search input{width:100%;font:inherit;font-size:15px;padding:9px 12px 9px 36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-height:40px}
+.search input:focus-visible{outline:2px solid var(--t2);outline-offset:1px}
+#qres[hidden]{display:none}
+#qres{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column}
+.qr{display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;font:inherit;color:var(--ink);cursor:pointer}
+.qr:hover,.qr:focus-visible{background:var(--bg)}
+.qr:focus-visible{outline:2px solid var(--t2);outline-offset:-2px}
+.qn{font-weight:500}
+.qp{color:var(--ink2);font-size:12px;flex:1;min-width:180px}
+.qh{font:500 11px var(--font-mono);color:var(--ink2);padding:4px 8px;text-transform:uppercase;letter-spacing:.05em}
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 16px;margin-top:6px}
+.tk small{display:block;font:500 10px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:2px}
+.tk strong{font-weight:600}
+.tk .skills{margin:0}
+.ev.wide{grid-column:1/-1}
+.lead{font-size:14px}
+@media (max-width:900px){
+  .grid{display:block}
+  .colh{display:none}
+  .rowh{border-top:1px solid var(--line)}
+  .cell{border-left:0;padding:8px 10px}
+  .cell::before{content:attr(data-tier);flex-basis:100%;font:500 10px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+}
+</style>
+
+<div class="wrap">
+  <h1>Trading strategy map</h1>
+  <p class="lede">Pick what you want to trade and see the ways people actually do it: the tree links each asset class to its approaches and each approach to the methods behind it. Equities, for example, can be fundamentals, momentum, chart patterns, factors, event-driven or passive. The lower block covers the tools that work across every asset class: valuation, portfolio construction, options and pricing models. Stars show how common a method is, columns show how established it is, and firm tags show who is doing it.</p>
+  <div class="stats" id="stats"></div>
+
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search a method or term, e.g. factor model, BSM, stat arb, CTA, DCF" autocomplete="off" aria-label="Search methods" aria-controls="qres">
+    <div id="qres" hidden></div>
+  </div>
+
+  <div class="bar" role="group" aria-label="Filters">
+    <span class="lbl">Maturity</span>
+    <button class="tog" id="tg1" aria-pressed="true"><span class="sw t1"></span>Foundational</button>
+    <button class="tog" id="tg2" aria-pressed="true"><span class="sw t2"></span>At scale</button>
+    <button class="tog" id="tg3" aria-pressed="true"><span class="sw t3"></span>Cradle</button>
+    <span class="fld"><label class="lbl" for="stars">Common</label><select id="stars"></select></span>
+    <span class="fld"><label class="lbl" for="firm">Firm</label><select id="firm"></select></span>
+    <span class="fld"><label class="lbl" for="cfa">Approach</label><select id="cfa"></select></span>
+    <span class="fld"><label class="lbl" for="skill">Skill</label><select id="skill"></select></span>
+    <span class="fld"><label class="lbl" for="who">Who can do it</label><select id="who"></select></span>
+    <span class="fld"><label class="lbl" for="capsel">Capital</label><select id="capsel"></select></span>
+    <button class="tog" id="tgs" aria-pressed="true">Most common first</button>
+    <span class="spacer"></span>
+    <div class="view" role="group" aria-label="View">
+      <button id="vtree" aria-pressed="true">Tree</button>
+      <button id="vmap" aria-pressed="false">Map</button>
+      <button id="vtab" aria-pressed="false">Table</button>
+    </div>
+  </div>
+  <p class="key"><b>Stars:</b> ★★★★★ in nearly every institutional portfolio or trading desk, ★★★★ widely used with a large share of assets, ★★★ established and material but not universal, ★★ specialist or small and growing, ★ early or experimental. Most ratings are my judgment. Where I found data, the detail panel shows it.</p>
+
+  <div id="treeview">
+    <div class="treetools"><button id="xall">Expand all</button><button id="call">Collapse all</button><span>Click an asset class to open its approaches, an approach for its playbook, and a method for the evidence.</span></div>
+    <div class="treewrap" id="treesvg"></div>
+  </div>
+  <div id="mapview" hidden></div>
+  <div id="tabview" class="tablewrap" hidden></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+
+  <div class="foot">
+    <p><b>Limits.</b> Maturity placement and most star counts are my judgment, not a single measured statistic. Firm tags only mean a source I found shows that firm doing it. Coverage is uneven because I searched a handful of firms, so a missing tag does not mean a firm isn't active. Fund-flow and return figures come from press releases, Morningstar, Nasdaq, UBS bulletins and some secondary summaries.</p>
+    <p><b>Playbooks and "what it takes"</b> are my own summary for each asset class and approach. Who can do it, capital, data and team size are rough judgments, and the filters use the combination's tags with a few method-level exceptions.</p>
+    <p><b>Foundational entries</b> are standard textbook material and carry no source unless noted.</p>
+  </div>
+</div>
+
+<script>
+var ROWS=[
+ ["fi","Fixed income","","What do you want to trade?"],["eq","Equity","",""],["alt","Alternatives & private markets","",""],["fx","Currencies (FX)","",""],
+ ["cmd","Commodities","",""],["ma","Multi-asset & macro","",""],["ex","Execution & market structure","",""],["dig","Digital assets & new venues","",""],
+ ["val","Company analysis & valuation","financial statements, models, signals","Tools that apply across asset classes"],
+ ["pm","Portfolio construction & risk","allocation, attribution, VaR",""],
+ ["der","Derivatives & hedging overlays","",""],
+ ["opt","Options pricing & volatility","BSM, Greeks, vol surface, vol trading",""],
+ ["cm","Pricing models & credit math","forwards, rates models, credit, structured",""],
+ ["wlt","Wealth, retirement & tax","",""]];
+var TIERS={1:["Foundational","Textbook methods, decades old, still used"],2:["At scale in 2026","Running with real money and real desks"],3:["Cradle","Early, small, fast-moving: worth watching"]};
+var SK={econ:"Economics & rates",fsa:"Reading financial statements",quant:"Quant & statistics",deriv:"Derivatives & volatility",micro:"Market microstructure",tech:"Technology & regulation"};
+var APP={fund:"Fundamental & valuation",tech:"Momentum, trend & patterns",quant:"Quantitative & systematic",macro:"Macro & top-down",rv:"Relative value & arbitrage",carry:"Income & carry",event:"Event-driven & special situations",pass:"Passive, indexing & allocation",hedge:"Hedging & volatility",exec:"Execution & market making",risk:"Risk & portfolio construction",priv:"Private & real assets",plan:"Planning & advice",new:"New technology & venues"};
+var FIRMS={JPM:"J.P. Morgan",GS:"Goldman Sachs",BLK:"BlackRock",FID:"Fidelity",MS:"Morgan Stanley (Parametric)",BW:"Bridgewater",AQR:"AQR",CIT:"Citadel Securities",JS:"Jane Street",ARES:"Ares"};
+var STARW=["","Early or experimental","Specialist or small and growing","Established, material, not universal","Widely used, large share of assets","In nearly every institutional portfolio or desk"];
+
+var U={
+ jepi:"https://am.jpmorgan.com/us/en/asset-management/adv/products/jpmorgan-equity-premium-income-etf-etf-shares-46641q332.md",
+ etf:"https://am.jpmorgan.com/us/en/asset-management/gim/adv/themes/prod/etfs",
+ afi:"https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/regional/en/etfs/power-of-active-fixed-income-etfs.pdf",
+ cred:"https://www.jpmorgan.com/markets/credit-trading",
+ jpfp:"https://am.jpmorgan.com/us/en/asset-management/adv/about-us/media/press-releases/jp-morgan-asset-management-launches-jp-morgan-managed-futures-plus-etf-nasdaq/",
+ dl:"https://www.jpmorgan.com/about-us/corporate-news/2025/jpmorgan-increases-direct-lending-commitment-to-50-billion",
+ sri:"https://www.jpmorganchase.com/newsroom/press-releases/2025/jpmc-security-resiliency-initiative?stream=top",
+ kin:"https://www.jpmorgan.com/insights/payments/wallets/blockchain-onyx-asset-tokenization",
+ ff:"https://www.jpmorgan.com/payments/newsroom/kinexys-fund-flow-awm-citco-transaction",
+ pj:"https://en.paperjam.lu/article/j-p-morgan-am-sees-fivefold-surge-in-ai-platform-usage",
+ llm:"https://www.jpmorgan.com/technology/news/llmsuite-ab-award",
+ algo:"https://privatebank.jpmorgan.com/apac/en/insights/markets-and-investing/jp-morgan-electronic-equity-trading-service",
+ inst:"https://am.jpmorgan.com/us/en/asset-management/institutional/about-us/media/press-releases/jp-morgan-asset-management-launches-jp-morgan-managed-futures-plus-etf-nasdaq/",
+ gsinn:"https://www.goldmansachs.com/pressroom/press-releases/2026/goldman-sachs-completes-acquisition-of-innovator-capital-management",
+ gsho:"https://www.goldmansachs.com/insights/articles/hedge-funds-have-momentum-after-posting-double-digit-returns-last-year",
+ gsfin:"https://finimize.com/content/hedge-funds-matched-the-sp-500-but-took-on-more-risk",
+ gslev:"https://markets.financialcontent.com/stocks/article/marketminute-2026-1-7-the-alpha-renaissance-goldman-sachs-reports-record-hedge-fund-gains-in-2025",
+ gscrowd:"https://www.interactivebrokers.com/campus/traders-insight/securities/stocks/ai-trade-unwind-hands-quant-funds-their-worst-run-since-august/",
+ ifre:"https://www.ifre.com/people-and-markets/2437820/goldman-sachs-takes-fight-to-marketmakers-in-anonymised-trading-push",
+ blkq2:"https://www.marketsmedia.com/?p=156600",
+ blk6:"https://www.marketsmedia.com/blackrock-ishares-surpasses-6-trillion-in-assets/",
+ blkbuidl:"https://www.marketsmedia.com/?p=154099",
+ fidoc:"https://www.theblock.co/amp/post/347637/fidelity-launches-onchain-ethereum-tracked-shares-for-treasury-money-market-fund",
+ fidintl:"https://www.marketsmedia.com/?p=154185",
+ fbtc:"https://institutional.fidelity.com/advisors/investment-solutions/asset-classes/alternatives/fidelity-wise-origin-bitcoin-fund",
+ msparam:"https://www.morganstanley.com/im/en-us/individual-investor/insights/press-release/tom-lee-in-financial-services-review.html",
+ cerulli:"https://www.investmentnews.com/practice-management/direct-indexing-reshapes-tax-efficient-investing/265439",
+ ms55:"https://www.morningstar.com/funds/bright-spot-actively-managed-funds-amid-dire-picture",
+ bwpa:"https://www.investmentnews.com/companies/bridgewater-associates/264888?page=1",
+ rp:"https://www.advisorperspectives.com/articles/2025/09/23/quant-trades-back-19-gain",
+ aqrres:"https://www.aqr.com/Insights/Research",
+ citsec:"https://www.citadelsecurities.com/news-and-insights/global-market-intelligence/1h-2026-market-structure-flows/",
+ js:"https://hedgeweek.com/news/jane-street-captures-17-of-us-retail-options-market-as-trading-revenues-surge",
+ nonbank:"https://hedgeweek.com/news/non-bank-trading-firms-surge-as-jane-street-and-citadel-securities-drive-record-114bn-revenue-pool",
+ algos:"https://www.thetradenews.com/?p=104923",
+ rfq:"https://www.treasuryandrisk.com/amp/2026/05/05/wall-street-is-trusting-bots-with-biggest-corporate-bond-trades/",
+ pt24:"https://www.bloomberg.com/news/articles/2025-01-23/wall-street-s-tech-powered-bond-trades-hit-record-1-trillion",
+ optetf:"https://www.nasdaq.com/articles/index/all-about-etfs-with-options-2026",
+ deriv17:"https://finance.yahoo.com/markets/options/articles/direxion-heads-direction-income-etfs-040200348.html",
+ buffer:"https://etfdb.com/news/2025/12/15/buffer-etfs-claim-place-advisor-portfolios/",
+ nasdoc:"https://www.nasdaq.com/docs/index/nasdaq-special-report",
+ ares:"https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/11/private-credit-gains-ground-among-top-private-equity-managers-94290783",
+ pcout:"https://www.withintelligence.com/insights/private-credit-outlook-2026/",
+ pcfix:"https://www.bloomberg.com/news/articles/2026-05-14/private-credit-crisis-has-kkr-apollo-blackrock-tackling-problem-funds",
+ pc3:"https://www.legal500.com/guides/hot-topic/us-recent-trends-in-private-credit-and-syndicated-loan-markets",
+ rutgers:"https://www.business.rutgers.edu/sites/default/files/documents/generative-ai-and-asset-management.pdf",
+ bgov:"https://news.bgov.com/financial-accounting/investors-companies-capitalize-on-ai-parsed-financial-filings",
+ cfaearn:"https://rpc.cfainstitute.org/index%2Ephp/blogs/enterprising-investor/2026/can-ai-decode-what-management-says-in-earnings-call",
+ tmalt:"https://www.tradersmagazine.com/am/how-ai-is-transforming-hedge-fund-investment-processes/",
+ infosys:"https://www.infosys.com/iki/videos/top-trends-reshaping2026-capital-markets.html",
+ quantsh:"https://theedgemalaysia.com/node/810109",
+ pepper:"https://pepperstone.com/en/insights/market-analysis/equities/the-future-of-markets-10-trends-set-to-reshape-trading-in-2027",
+ ubsj:"https://www.ubs.com/global/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-jan-2026.html",
+ ubsf:"https://www.ubs.com/global/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-feb-2026.html",
+ ubsm:"https://www.ubs.com/ch/en/assetmanagement/insights/asset-class-perspectives/hedge-funds/articles/uga-hf-bulletin-march-2026.html",
+ gw26:"https://www.greenwich.com/node/158117",
+ gwcr:"https://www.greenwich.com/printpdf/158576",
+ mx:"https://www.barchart.com/story/news/40640/marketaxess-announces-trading-volume-statistics-for-january-2026",
+ mxm:"https://www.marketsmedia.com/?p=152865",
+ kal:"https://fortune.com/2026/11/21/kalshi-institutional-trading-hedging/",
+ ibis:"https://www.ibisworld.com/blog/financial-markets-and-the-rise-of-prediction-markets/",
+ capco:"https://view.ceros.com/capco/2026capitalmarketstrends",
+ fp:"https://www.financial-planning.com/list/10-experts-predict-whats-next-for-investing-in-2026",
+ ow:"https://oliverwyman.com/our-expertise/insights/2025/dec/10-asset-management-trends-to-know-in-2026.html",
+ li:"https://ch.linkedin.com/in/juerg-hatz-283a2a30",
+ wef:"https://www.weforum.org/stories/financial-and-monetary-systems/banking-enters-the-agentic-era-and-other-finance-news-to-know/",
+ cboe25:"https://www.cboe.com/insights/posts/the-state-of-the-options-industry-2025",
+ cboeq3:"https://www.cboe.com/insights/posts/state-of-the-options-industry-q-3-2026-volume-growth-concentrated-in-index-and-etf-options",
+ cboeq2:"https://www.cboe.com/insights/posts/state-of-the-options-industry-options-market-continued-to-break-records-in-q-2-2026",
+ cboejul:"https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights",
+ tm25:"https://www.tradersmagazine.com/departments/options/vol-report-0dte-flex-options-are-2025-heroes/",
+ dh:"https://arxiv.org/pdf/1802.03042",
+ dhjpm:"https://www.risk.net/7951501",
+ dh0:"https://pure.au.dk/ws/files/457136710/1-s2.0-S1572308926000379-main.pdf",
+ dhhec:"https://arxiv.org/html/2407.21138v2",
+ isdacds:"https://www.isda.org/a/Pa0iE/CDS-Market-Dynamics-Five-Years-of-Activity-and-a-Record-2025.pdf",
+ isdaq1:"https://www.isda.org/?p=1241123",
+ lchq1:"https://www.lseg.com/content/dam/post-trade/en_us/documents/lch/resources/lch-cdsclear-q1-2026-highlights.pdf",
+ rdisp:"https://www.risk.net/markets/7963053/real-money-investors-cash-in-as-dispersion-nears-record-levels",
+ rqis:"https://www.risk.net/markets/7960265/hedge-funds-pile-into-short-volatility-qis-options",
+ rvar:"https://risk.net/node/1498090",
+ rcds:"https://www.risk.net/node/7965307"
+};
+
+/* r=row, t=tier, n=name, d=description, a=approach, p=[stars,basis,url], s=skills, f=[[firm,text,url]], e=[[text,url]] */
+var S=[
+ // ---------- Fixed income
+ {r:"fi",t:1,a:"carry",n:"Roll-down the yield curve",c:"fi",p:[4],s:["econ"],d:"Buy a bond longer than your holding period when the curve slopes upward. As time passes the bond rolls to a shorter maturity with a lower yield, and its price rises. Profit is carry plus roll-down, as long as the curve doesn't shift against you."},
+ {r:"fi",t:1,a:"macro",n:"Long-duration Treasuries",c:"fi",p:[5],s:["econ"],d:"Hold long government bonds as a rate-direction bet or a hedge against recession. Return is mostly yield change multiplied by duration."},
+ {r:"fi",t:1,a:"risk",n:"Ladder, barbell, bullet",c:"fi",p:[4],s:["econ"],d:"Choose where on the maturity spectrum to sit. Portfolios with the same duration differ in convexity and reinvestment risk."},
+ {r:"fi",t:1,a:"risk",n:"Immunization & LDI",c:"fi",p:[4],s:["econ"],d:"Match the duration of assets to the duration of liabilities so a rate move changes both equally. The core method for pensions and insurers.",f:[["JPM","J.P. Morgan AM lists Liability-Driven Investing, Global Insurance Solutions and Outsourced CIO among its capabilities (site navigation, not a performance claim).",U.inst]]},
+ {r:"fi",t:1,a:"fund",n:"Credit selection & spread carry",c:"fi",p:[5,"Morningstar: active bond funds still hold well over half of US bond-fund assets, and 86% in municipals.",U.ms55],s:["fsa","econ"],d:"Earn spread over Treasuries and pick issuers whose balance sheets hold up. Needs coverage, leverage and covenant analysis."},
+ {r:"fi",t:2,a:"rv",n:"Curve & butterfly relative value",c:"fi",p:[3],s:["econ","quant"],d:"Trade the shape of the curve with duration-neutral pairs: steepeners, flatteners, butterflies."},
+ {r:"fi",t:2,a:"rv",n:"Swap-spread & cash-futures basis",c:"der",p:[2],s:["econ","deriv"],d:"Capture small pricing gaps between cash Treasuries, futures and swaps, usually with heavy leverage. UBS reported US basis and European swap-spread trades helped in January 2026, while crowded fixed-income RV struggled in March.",e:[["UBS hedge fund bulletins, Jan and Mar 2026.",U.ubsj]]},
+ {r:"fi",t:2,a:"pass",n:"Active ETFs, bond-led",c:"pm",p:[3,"J.P. Morgan: only about 17% of fixed-income ETF assets are actively managed, but roughly a third of flows go to active.",U.afi],s:["econ"],d:"Active managers inside an ETF wrapper. Ultra-short and core bond funds lead.",f:[["JPM","J.P. Morgan describes itself as the largest active fixed income ETF investor (over $95bn) and manages the largest active bond ETF, JPST.",U.etf],["BLK","BlackRock cited ETFs and active fixed income among drivers of $192bn Q2 2026 net inflows, and said active ETFs gathered over $70bn in the last year.",U.blkq2]]},
+ {r:"fi",t:2,a:"rv",n:"Agency MBS & securitized RV",c:"fi",p:[3],s:["econ","quant"],d:"Prepayment and spread trades in mortgage pools. UBS described agency MBS as positive in February 2026.",e:[["UBS hedge fund bulletin, Feb 2026.",U.ubsf]]},
+ {r:"fi",t:3,a:"exec",n:"All-to-all & mid-price protocols",c:"fi",p:[2],s:["micro"],d:"Buy-side firms trade with each other at mid-price instead of paying dealer spreads. MarketAxess Mid-X volume reached a record $6.9bn in January 2026, up 383%.",e:[["MarketAxess January 2026 volume release.",U.mx]]},
+ // ---------- Equity
+ {r:"eq",t:1,a:"fund",n:"Fundamental stock picking",c:"eq",p:[5,"Active funds still held $16.0tn of US fund assets at end-2025, against $19.4tn passive (Morningstar).",U.ms55],s:["fsa","econ"],d:"Estimate what a business is worth using the valuation toolkit in the row below, then buy what is cheap and avoid what is dear. The oldest approach and still a very large one."},
+ {r:"eq",t:1,a:"tech",n:"Momentum",c:"eq",p:[4],s:["quant"],d:"Buy recent winners and avoid losers, typically over a 12-month window skipping the latest month. A well-documented anomaly with sharp crashes at reversals."},
+ {r:"eq",t:1,a:"tech",n:"Technical & chart patterns",c:"eq",p:[3],s:["quant"],d:"Trade price and volume patterns and levels. Popular with individual traders, with mixed academic support."},
+ {r:"eq",t:1,a:"pass",n:"Passive index (beta)",c:"pm",p:[5,"Morningstar: passive funds held $19.4tn, a 55% share of US fund assets at end-2025.",U.ms55],s:["econ"],d:"Own the market cheaply. The benchmark every other strategy is measured against.",f:[["BLK","iShares passed $6tn in assets in July 2026, and core equity and bond index ETFs led Q2 inflows with $85bn and $61bn.",U.blk6]]},
+ {r:"eq",t:2,a:"quant",n:"Multi-factor / smart beta",c:"pm",p:[4],s:["quant"],d:"Rules-based tilts toward value, momentum, quality, low volatility and size.",f:[["AQR","AQR research (Aug 2026) reintroduces style premia investing, which it calls academic alpha, as a liquid, transparent source of uncorrelated returns.",U.aqrres]]},
+ {r:"eq",t:2,a:"fund",n:"Fundamental long/short",c:"eq",p:[3],s:["fsa","econ"],d:"Long the best ideas, short the worst, hedge market exposure. Goldman data show stock-picking funds roughly matched the S&P 500 in 2025 with record leverage, and UBS reported severe drawdowns in March 2026 as rotations overwhelmed stock selection.",e:[["Goldman Sachs data via Finimize, 2025 review.",U.gsfin],["UBS hedge fund bulletin, Mar 2026.",U.ubsm]]},
+ {r:"eq",t:2,a:"quant",n:"Systematic equity L/S & stat-arb",c:"quant",p:[3,"Quant funds were roughly 10% of the largest hedge funds in 2025 (S&P Global, via The Edge).",U.quantsh],s:["quant"],d:"Many small model-driven positions with short holding periods. Goldman's data had systematic funds averaging 19.11% in 2025, and a Goldman note in July 2026 said they gave back about a quarter of their year-to-date gains when crowded tech positions reversed.",f:[["BLK","BlackRock named systematic equity among the drivers of its $192bn Q2 2026 net inflows.",U.blkq2]],e:[["Goldman Sachs 2025 year-end data (secondary report).",U.gslev],["Goldman note on systematic funds, July 2026 (secondary report).",U.gscrowd]]},
+ {r:"eq",t:2,a:"carry",n:"Covered-call / equity premium income",c:"der",p:[3,"Nasdaq counts 800+ option-overlay ETFs with over $250bn in assets (April 2026), half of it in ten funds.",U.optetf],s:["deriv"],d:"Hold stocks, sell call options for income and give up some upside. JEPI does this on the S&P 500 through equity-linked notes.",f:[["JPM","JEPI held about $45.5bn and JEPQ about $44.1bn in fund assets on 29 Sep 2026, per J.P. Morgan's product pages.",U.jepi]]},
+ {r:"eq",t:2,a:"event",n:"Event-driven & merger arbitrage",c:"alt",p:[3],s:["fsa","quant"],d:"Earn the gap between a deal price and the market price. UBS called merger arbitrage stable in early 2026.",e:[["UBS hedge fund bulletins, Jan and Feb 2026.",U.ubsf]]},
+ {r:"eq",t:3,a:"new",n:"Overnight & 24-hour equity trading",c:"eq",p:[2],s:["micro","tech"],d:"Venues such as Blue Ocean ATS trade overnight, and exchanges are preparing 23/5 and tokenized 24/7 models.",e:[["Capco 2026 capital markets trends.",U.capco]]},
+ // ---------- Alternatives
+ {r:"alt",t:1,a:"priv",n:"Private equity buyouts",c:"alt",p:[4],s:["fsa"],d:"Buy control of companies using leverage, improve operations and exit in several years."},
+ {r:"alt",t:1,a:"priv",n:"Real estate & infrastructure",c:"alt",p:[4],s:["fsa","econ"],d:"Long-lived cash-flow assets, often inflation-linked, valued with income and cap-rate methods."},
+ {r:"alt",t:1,a:"event",n:"Distressed & special situations",c:"alt",p:[2],s:["fsa"],d:"Buy troubled credit below expected recovery value. Needs legal and balance-sheet skill."},
+ {r:"alt",t:1,a:"rv",n:"Convertible arbitrage",c:"alt",p:[2],s:["deriv"],d:"Long the convertible bond, short the stock, and harvest volatility. UBS noted strong issuance supporting it in early 2026.",e:[["UBS hedge fund bulletin, Feb 2026.",U.ubsf]]},
+ {r:"alt",t:2,a:"priv",n:"Private credit / direct lending",c:"alt",p:[4,"Market-size estimates range from about $2.3tn (Preqin, 2025) to above $3tn (public estimates cited by Legal 500).",U.pc3],s:["fsa","econ"],d:"Lend directly to mid-sized companies and hold the loan. Earns an illiquidity premium, and 2026 commentary expects weaker players to wash out.",f:[["JPM","J.P. Morgan committed $50bn of balance sheet plus nearly $15bn from co-lenders (Feb 2025).",U.dl],["ARES","Ares reported private credit AUM of $391.5bn in Q3 2025, 72% of its 2024 total assets.",U.ares]],e:[["Greenwich 2026 trends: private credit shakeout.",U.gw26]]},
+ {r:"alt",t:2,a:"risk",n:"Multi-manager 'pod' platforms",c:"alt",p:[3],s:["quant","econ"],d:"Many small teams with tight risk limits under one platform. Goldman's survey put 2025 hedge fund returns at +11.8% on average, and through Q3 2026 the spread between large platforms was wide.",e:[["Goldman Sachs Prime outlook, Jan 2026.",U.gsho],["LinkedIn hedge fund scorecard, Sep 2026 (secondary source).",U.li]]},
+ {r:"alt",t:3,a:"priv",n:"Retail access to private markets",c:"alt",p:[2],s:["fsa","tech"],d:"Evergreen funds and retirement-account access are pushing private assets toward individuals. Liquidity design is the open question.",e:[["Financial Planning, expert outlook for 2026.",U.fp]]},
+ {r:"alt",t:3,a:"priv",n:"Private-credit stress & secondaries",c:"alt",p:[2],s:["fsa","econ"],d:"If weaker loans wash out, secondary pricing and workouts could become a trading market. One 2026 outlook calls this the toughest environment for private credit since 2008, and KKR, Apollo and BlackRock have been repairing problem funds.",e:[["Within Intelligence, Private Credit Outlook 2026.",U.pcout],["Bloomberg, 14 May 2026.",U.pcfix]]},
+ {r:"alt",t:3,a:"priv",n:"Strategic-sector direct equity",c:"alt",p:[1],s:["fsa","econ"],d:"A program rather than a trading strategy: direct equity and venture investment in sectors tied to economic security, such as defense, energy and frontier technology.",f:[["JPM","JPMorganChase's $1.5tn, 10-year Security and Resiliency Initiative includes up to $10bn of direct equity and venture investment.",U.sri]]},
+ // ---------- FX
+ {r:"fx",t:1,a:"carry",n:"Carry trade",c:"econ",p:[4],s:["econ"],d:"Borrow low-yield currencies and hold high-yield ones. Earns steadily and unwinds sharply when volatility spikes."},
+ {r:"fx",t:1,a:"rv",n:"Covered interest parity",c:"econ",p:[3],s:["econ","deriv"],d:"The textbook link between spot, forward and interest-rate differentials. In practice it shows up as the cross-currency basis."},
+ {r:"fx",t:1,a:"macro",n:"PPP value",c:"econ",p:[3],s:["econ"],d:"Buy currencies that look cheap against long-run purchasing power."},
+ {r:"fx",t:1,a:"tech",n:"FX trend following",c:"quant",p:[3],s:["quant"],d:"Follow persistent moves in currency pairs."},
+ {r:"fx",t:2,a:"quant",n:"Systematic FX",c:"quant",p:[3],s:["quant","micro"],d:"Rules-based FX models run inside larger rates, FX and commodities franchises.",f:[["JPM","J.P. Morgan's FICC Automated Trading Strategies team cites 20+ years of systematic FX, rates and commodities expertise.",U.cred]]},
+ {r:"fx",t:2,a:"macro",n:"Discretionary macro FX",c:"econ",p:[3],s:["econ"],d:"Views on central-bank divergence. UBS cited yen themes and short-USD positioning as sources of gains in January 2026.",e:[["UBS hedge fund bulletin, Jan 2026.",U.ubsj]]},
+ // ---------- Commodities
+ {r:"cmd",t:1,a:"carry",n:"Roll yield",c:"alt",p:[4],s:["econ","deriv"],d:"The shape of the futures curve drives returns. Backwardation pays long holders, contango costs them."},
+ {r:"cmd",t:1,a:"rv",n:"Calendar & crack spreads",c:"alt",p:[3],s:["econ","deriv"],d:"Trade the price gap between delivery months, or between inputs and refined products."},
+ {r:"cmd",t:1,a:"fund",n:"Supply-demand fundamentals",c:"econ",p:[4],s:["econ"],d:"Model inventories, production and demand to anticipate price moves."},
+ {r:"cmd",t:2,a:"tech",n:"Trend-following CTAs",c:"alt",p:[3],s:["quant"],d:"Systematic trend across futures. Winton cited short fixed income and long energy as key contributors in September 2026.",f:[["AQR","AQR research highlights commodities and trend following as inflation protection (Aug 2026).",U.aqrres]],e:[["LinkedIn hedge fund scorecard, Sep 2026 (secondary source).",U.li]]},
+ {r:"cmd",t:2,a:"macro",n:"Energy & metals macro",c:"econ",p:[3],s:["econ"],d:"Geopolitics and rates drove large 2026 moves. UBS recorded gold down 11.5% and oil up 51.6% for March.",e:[["UBS hedge fund bulletin, Mar 2026.",U.ubsm]]},
+ {r:"cmd",t:3,a:"new",n:"Emissions & carbon markets",c:"alt",p:[2],s:["econ","tech"],d:"Carbon allowances now appear as their own P&L line in macro-fund reports. UBS noted emissions losses in February 2026.",e:[["UBS hedge fund bulletin, Feb 2026.",U.ubsf]]},
+ // ---------- Multi-asset
+ {r:"ma",t:1,a:"pass",n:"60/40 strategic allocation",c:"pm",p:[5],s:["econ"],d:"A fixed long-run split between stocks and bonds, rebalanced on a schedule."},
+ {r:"ma",t:1,a:"macro",n:"Tactical asset allocation",c:"pm",p:[4],s:["econ"],d:"Tilt away from the long-run mix when valuations or the cycle say so."},
+ {r:"ma",t:1,a:"risk",n:"Risk parity",c:"pm",p:[2,"Risk-parity ETF RPAR's assets fell from a $1.6bn peak to $540m, though the style rebounded in 2025 (Bloomberg via Advisor Perspectives).",U.rp],s:["quant"],d:"Equalize risk contributions across assets, using leverage on lower-risk bonds. Bridgewater launched All Weather in 1996.",f:[["BW","Bridgewater launched All Weather, the risk-parity strategy, in 1996.",U.bwpa]]},
+ {r:"ma",t:1,a:"macro",n:"Discretionary global macro",c:"econ",p:[3],s:["econ"],d:"Take views on growth, inflation and policy across rates, FX, equities and commodities.",f:[["BW","Bridgewater's flagship Pure Alpha fund trades global macroeconomic trends.",U.bwpa]]},
+ {r:"ma",t:2,a:"tech",n:"Managed futures / systematic macro",c:"alt",p:[3],s:["quant","econ"],d:"Trend and carry across rates, FX, equities and commodities, now also available as an ETF.",f:[["JPM","J.P. Morgan launched the Managed Futures Plus ETF (JPFP) on 28 May 2026, drawing on its Multi-Asset Solutions systematic macro models.",U.jpfp]]},
+ {r:"ma",t:2,a:"pass",n:"Outsourced CIO & multi-asset solutions",c:"pm",p:[4],s:["econ"],d:"A provider runs the whole allocation for pensions, insurers and endowments.",f:[["JPM","Listed as a J.P. Morgan AM capability (site navigation).",U.inst]]},
+ {r:"ma",t:2,a:"carry",n:"Volatility carry & risk premia",c:"der",p:[3],s:["deriv","quant"],d:"Harvest premia such as short volatility under strict risk caps. Equity premium income is the retail-friendly version."},
+ {r:"ma",t:3,a:"new",n:"Prediction-market signals",c:"econ",p:[1],s:["econ","quant"],d:"Asset managers and hedge funds watch Kalshi and Polymarket odds next to economic data around Fed meetings and data releases.",e:[["IBISWorld, Mar 2026.",U.ibis]]},
+ {r:"ma",t:3,a:"new",n:"Agentic AI portfolio assistants",c:"quant",p:[1],s:["quant","tech"],d:"Autonomous agents that research, propose and rebalance. Banks are scaling them internally, while Greenwich expects trading itself to stay deterministic through 2026.",e:[["World Economic Forum finance trends, Jan 2026.",U.wef]]},
+ // ---------- Execution
+ {r:"ex",t:1,a:"exec",n:"VWAP / TWAP / POV algos",c:"eq",p:[5,"Estimates cited by The TRADE put algorithmic trading at 60-73% of US equity volume, citing J.P. Morgan and Bloomberg.",U.algos],s:["micro"],d:"Slice a large order so it tracks a volume or time benchmark.",f:[["JPM","J.P. Morgan's algo suite offers VWAP, POV and liquidity-seeking strategies, and J.P. Morgan AM reports 75% of its equity trading flow is automated (media report).",U.algo]]},
+ {r:"ex",t:1,a:"exec",n:"Market making",c:"eq",p:[5,"Non-bank liquidity providers' revenue hit a record $114bn in 2025, and Citadel Securities executes about 35% of US-listed retail volume.",U.nonbank],s:["micro"],d:"Quote both sides, earn the spread and manage inventory risk. Specialist non-bank firms have taken a large share from banks.",f:[["CIT","Citadel Securities calls itself the #1 US retail market maker, executing about 35% of US-listed retail volume (1H 2026).",U.citsec],["JS","Jane Street's trading revenues are on course to exceed $40bn in 2026, against $11bn in 2023.",U.js],["GS","IFR (June 2026): Goldman is pushing an anonymised trading offering to compete with non-bank market makers.",U.ifre]]},
+ {r:"ex",t:1,a:"exec",n:"Best execution & trade-cost analysis",c:"eth",p:[4],s:["micro"],d:"Measure what trades cost against benchmarks and document why a broker or venue was chosen. A professional-standards duty as much as a strategy."},
+ {r:"ex",t:1,a:"rv",n:"ETF & index arbitrage",c:"eq",p:[4],s:["micro","deriv"],d:"Keep an ETF's price in line with its basket by creating and redeeming shares."},
+ {r:"ex",t:2,a:"exec",n:"Retail options market making",c:"der",p:[4],s:["micro","deriv"],d:"Wholesalers pay brokers for retail option orders and hedge the risk. Jane Street became the third-largest payer, at about 17% of the market, within two years of entering.",f:[["JS","Jane Street was about 17% of US retail options order-flow payments, behind Citadel Securities and the IMC and Dash partnership.",U.js]]},
+ {r:"ex",t:2,a:"quant",n:"Systematic credit trading",c:"fi",p:[3,"Barclays: electronic RFQs reached 40% of investment-grade trades in 2025, overtaking voice trading.",U.rfq],s:["micro","quant"],d:"Models quote and hedge bonds automatically across trade sizes. US corporate bond volume averaged a record $65bn a day in March 2026.",f:[["JPM","J.P. Morgan runs a systematic credit team of about 40 people in four countries, inside a unified FICC automated trading group.",U.cred]],e:[["Greenwich Coalition, Apr 2026 data spotlight.",U.gwcr]]},
+ {r:"ex",t:2,a:"exec",n:"Portfolio trading",c:"fi",p:[3,"Portfolio trading handled 9% of US credit volume in 2024 (Bloomberg).",U.pt24],s:["micro"],d:"Trade a basket of hundreds of bonds in one ticket at one price. MarketAxess portfolio trading hit a record $2.3bn a day in March 2026.",f:[["JPM","J.P. Morgan's systematic credit offering covers single-name, basket and portfolio workflows.",U.cred]],e:[["MarketAxess March 2026 volume release.",U.mxm]]},
+ {r:"ex",t:3,a:"new",n:"AI agents in execution",c:"quant",p:[1],s:["quant","tech"],d:"Agents choosing algos, venues and timing. Greenwich expects deterministic technology to keep running trading in 2026, with AI mostly in research and surveillance.",e:[["Greenwich market-structure trends for 2026.",U.gw26]]},
+ // ---------- Digital
+ {r:"dig",t:2,a:"new",n:"Blockchain intraday repo",c:"alt",p:[2],s:["tech","micro"],d:"Intraday repo on J.P. Morgan's Kinexys network, settled on a permissioned blockchain.",f:[["JPM","J.P. Morgan reports its Intraday Repo application on Kinexys has handled $300bn of trading volume.",U.kin]]},
+ {r:"dig",t:2,a:"new",n:"Spot bitcoin & crypto ETFs",c:"alt",p:[3],s:["tech"],d:"Exchange-traded access to digital assets with custody handled by the issuer.",f:[["FID","Fidelity Wise Origin Bitcoin Fund (FBTC) is custodied by Fidelity Digital Assets, which has researched bitcoin since 2014.",U.fbtc],["BLK","BlackRock says about $110bn of its assets under management are connected to digital assets.",U.blk6]]},
+ {r:"dig",t:3,a:"new",n:"Tokenized MMF & Treasuries as collateral",c:"alt",p:[2,"Treasury-focused tokenized money-market funds were nearing $15bn in May 2026 (Sygnum).",U.fidintl],s:["tech","econ"],d:"Money-market fund shares or Treasuries held as tokens and pledged as collateral around the clock.",f:[["JPM","Kinexys Tokenized Collateral Network completed a first collateral transaction using tokenized MMF shares. Media report a $100m-seeded onchain fund (Dec 2025) and a second fund filing (May 2026).",U.kin],["BLK","BlackRock's BUIDL is near $2.5bn, and BlackRock filed for two more tokenized funds on 8 May 2026.",U.blkbuidl],["FID","Fidelity filed an Ethereum 'OnChain' share class for its Treasury money market fund, and Fidelity International launched a tokenized fund in May 2026.",U.fidoc]]},
+ {r:"dig",t:3,a:"new",n:"Institutional prediction markets",c:"alt",p:[1],s:["quant","tech"],d:"Kalshi says institutional volume grew from $622.7m in April to $26.3bn in October 2026. How much of that is hedging rather than speculation is unclear.",e:[["Fortune, 21 Nov 2026, citing Kalshi figures.",U.kal]]},
+ {r:"dig",t:3,a:"new",n:"24/7 tokenized securities trading",c:"eq",p:[1],s:["tech","micro"],d:"A blockchain-based platform for around-the-clock trading of tokenized securities, announced by the NYSE.",e:[["Capco 2026 capital markets trends.",U.capco]]},
+ {r:"dig",t:3,a:"new",n:"Tokenized private-fund servicing",c:"alt",p:[1],s:["tech","fsa"],d:"Investor registers and transactions for alternative funds recorded on a permissioned chain, aimed at removing feeder-fund overhead.",f:[["JPM","Kinexys Fund Flow, announced with J.P. Morgan Private Bank and AWM, with a broad rollout expected the following year.",U.ff]]},
+ // ---------- Financial statements & valuation
+ {r:"val",t:1,a:"fund",n:"Ratio & DuPont analysis",c:"fra",p:[5],s:["fsa"],d:"Split return on equity into margin, asset turnover and leverage to see whether returns come from operations or from debt."},
+ {r:"val",t:1,a:"fund",n:"Cash-flow quality",c:"fra",p:[4],s:["fsa"],d:"Compare operating cash flow with reported earnings. Persistent gaps flag aggressive accounting or weak conversion."},
+ {r:"val",t:1,a:"fund",n:"Accrual & earnings-quality analysis",c:"fra",p:[3],s:["fsa","quant"],d:"High accruals relative to cash flow have historically preceded weaker returns, an academic result known as the accrual anomaly."},
+ {r:"val",t:1,a:"fund",n:"Multiples & comparables",c:"eq",p:[5],s:["fsa"],d:"Value a company against peers with P/E, EV/EBITDA and similar ratios. Fast, and only as good as the peer group."},
+ {r:"val",t:1,a:"fund",n:"Free-cash-flow / DCF valuation",c:"eq",p:[5],s:["fsa","econ"],d:"Discount forecast free cash flows to an intrinsic value. The answer depends heavily on growth and discount-rate assumptions."},
+ {r:"val",t:1,a:"fund",n:"Dividend discount model",c:"eq",p:[3],s:["fsa"],d:"Value a share as the present value of its dividends. Works best for stable payers."},
+ {r:"val",t:1,a:"fund",n:"Residual income / EVA",c:"eq",p:[2],s:["fsa"],d:"Book value plus the present value of earnings above the cost of equity. Useful where dividends and free cash flow are hard to use, such as banks and insurers."},
+ {r:"val",t:1,a:"quant",n:"Quality & dividend screens",c:"eq",p:[4],s:["fsa"],d:"Own profitable, stable, cash-generative companies and treat dividends as a return source."},
+ {r:"val",t:1,a:"quant",n:"Piotroski F-score & Altman Z",c:"fra",p:[3],s:["fsa","quant"],d:"Simple accounting scorecards for financial strength and for distress risk."},
+ {r:"val",t:1,a:"fund",n:"Forensic accounting & short selling",c:"fra",p:[2],s:["fsa"],d:"Hunt for revenue recognition, capitalization and related-party red flags, then short or avoid the stock."},
+ {r:"val",t:2,a:"fund",n:"Consensus gap & estimate revisions",c:"eq",p:[4],s:["fsa","quant"],d:"Trade the difference between your estimate and consensus. Revisions and estimate momentum are widely used signals."},
+ {r:"val",t:2,a:"quant",n:"Earnings-surprise drift",c:"quant",p:[3],s:["quant"],d:"Prices tend to keep moving in the direction of an earnings surprise for weeks afterward."},
+ {r:"val",t:2,a:"quant",n:"Alternative data, with MNPI controls",c:"eq",p:[3],s:["quant","tech"],d:"Card, web, app and satellite data to estimate sales before earnings. Needs vendor vetting and material non-public information controls. Hedge funds have used alternative data for years.",e:[["Traders Magazine on AI and hedge fund research.",U.tmalt]]},
+ {r:"val",t:2,a:"new",n:"AI reading of filings & earnings calls",c:"fra",p:[3,"A Rutgers working paper finds hedge funds adopting generative AI earn 2-4% higher annualized abnormal returns than non-adopters.",U.rutgers],s:["fsa","quant","tech"],d:"Models extract KPIs, guidance changes and risk language from filings and transcripts at scale.",f:[["JPM","LLM Suite, J.P. Morgan's in-house generative AI platform, went to employees in summer 2024.",U.llm]],e:[["Bloomberg Government, May 2026.",U.bgov]]},
+ {r:"val",t:2,a:"fund",n:"ESG integration in valuation",c:"corp",p:[3],s:["fsa","econ"],d:"Adjust forecasts or discount rates for material environmental, social and governance risks."},
+ {r:"val",t:2,a:"event",n:"Activist investing",c:"corp",p:[2],s:["fsa"],d:"Take a stake and push management on strategy, capital allocation or governance."},
+ {r:"val",t:3,a:"new",n:"Voice & multimodal call analysis",c:"fra",p:[1],s:["quant","tech"],d:"Combine transcript text with vocal delivery to gauge management confidence. A CFA Institute blog post describes one such prototype.",e:[["CFA Institute Enterprising Investor, 2026.",U.cfaearn]]},
+ {r:"val",t:3,a:"new",n:"Writing filings for the AI reader",c:"fra",p:[1],s:["fsa","tech"],d:"Some companies draft filings so AI summarizers are more likely to miss or downplay what executives don't want to highlight.",e:[["Bloomberg Government, May 2026.",U.bgov]]},
+ // ---------- Portfolio management & risk
+ {r:"pm",t:1,a:"pass",n:"Investment policy statement & strategic allocation",c:"pm",p:[5],s:["econ"],d:"Write down objectives, constraints and the long-run asset mix before choosing any investment."},
+ {r:"pm",t:1,a:"risk",n:"Mean-variance optimization",c:"pm",p:[4],s:["quant"],d:"Pick the portfolio with the best expected return per unit of risk. Very sensitive to the inputs, so practitioners constrain it."},
+ {r:"pm",t:1,a:"risk",n:"Performance attribution",c:"pm",p:[5],s:["quant"],d:"Split results into allocation, selection and interaction effects against a benchmark."},
+ {r:"pm",t:1,a:"risk",n:"Rebalancing policy",c:"pm",p:[5],s:["econ"],d:"Calendar or threshold rules that bring a portfolio back to target weights."},
+ {r:"pm",t:1,a:"pass",n:"Core-satellite",c:"pm",p:[4],s:["econ"],d:"A low-cost index core with active satellites where a manager has an edge."},
+ {r:"pm",t:1,a:"risk",n:"Value at Risk & stress testing",c:"pm",p:[5],s:["quant"],d:"Estimate the loss that won't be exceeded at a confidence level, then use stress scenarios for what VaR misses."},
+ {r:"pm",t:1,a:"risk",n:"Risk budgeting",c:"pm",p:[4],s:["quant"],d:"Allocate risk, not just capital, across managers and strategies."},
+ {r:"pm",t:2,a:"risk",n:"Factor risk models",c:"quant",p:[4],s:["quant"],d:"Decompose portfolio risk into factor exposures such as market, size, value and sector, to see what you really own."},
+ {r:"pm",t:2,a:"pass",n:"Total portfolio approach & portable alpha",c:"pm",p:[2],s:["quant","econ"],d:"Judge every position by its contribution to the whole portfolio, and layer alpha on top of cheap beta.",f:[["AQR","AQR argues portable alpha, viewed through a total portfolio approach, can improve returns while helping liquidity and fees (Aug 2026).",U.aqrres]]},
+ {r:"pm",t:2,a:"hedge",n:"Tail-risk hedging",c:"der",p:[3],s:["deriv"],d:"Pay a steady cost for protection against rare, large losses, with options or trend strategies."},
+ {r:"pm",t:2,a:"risk",n:"Crowding & leverage monitoring",c:"pm",p:[3],s:["quant"],d:"Track how many funds hold the same positions and how levered they are. Goldman's prime book showed record hedge fund gross leverage of 292.8% in December 2025, and crowded tech trades unwound in 2026.",e:[["Goldman Sachs prime data, Dec 2025 (secondary report).",U.gslev],["Goldman note on quant funds, July 2026 (secondary report).",U.gscrowd]]},
+ {r:"pm",t:3,a:"risk",n:"Public-private portfolio integration",c:"alt",p:[2],s:["econ","fsa"],d:"Clients expect consistent reporting and risk management across public and private holdings as the two markets converge.",e:[["Infosys, Top trends reshaping capital markets in 2026.",U.infosys]]},
+ // ---------- Derivatives
+ {r:"der",t:1,a:"hedge",n:"Futures hedges (beta & duration)",c:"der",p:[5],s:["deriv"],d:"Use futures to cut equity beta or change bond duration quickly and cheaply."},
+ {r:"der",t:1,a:"hedge",n:"Interest-rate swaps",c:"der",p:[5],s:["deriv","econ"],d:"Exchange fixed for floating payments to change duration or lock in funding costs."},
+ {r:"der",t:1,a:"hedge",n:"Protective puts & collars",c:"der",p:[4],s:["deriv"],d:"Buy downside protection and fund it by selling upside."},
+ {r:"opt",t:1,a:"hedge",n:"Option spreads & straddles",c:"der",p:[3],s:["deriv"],d:"Express a view on direction or volatility with a defined payoff."},
+ {r:"der",t:2,a:"hedge",n:"Buffer / defined-outcome ETFs",c:"der",p:[2,"Buffer ETFs held about $87bn at end-November 2025 (ETFdb), small beside the $16tn US ETF market.",U.buffer],s:["deriv"],d:"Option structures that cap upside in return for a stated downside buffer over a set period. Derivative-income ETFs took in about $58bn over the 12 months to Q1 2026.",f:[["GS","Goldman closed its Innovator acquisition on 2 April 2026, adding about $31bn in defined-outcome ETF assets across 171 funds.",U.gsinn]],e:[["Morningstar data via Yahoo Finance.",U.deriv17]]},
+ {r:"opt",t:2,a:"rv",n:"Dispersion & correlation trading",c:"der",p:[3,"Risk.net: equity dispersion has been near record levels in 2026, with realised spreads 'almost unprecedented'.",U.rdisp],s:["deriv","quant"],d:"Sell index volatility and buy single-stock volatility, or the reverse, to trade implied correlation. Often built with variance or volatility swaps.",e:[["Risk.net: real-money investors using dispersion as a relative-value strategy in 2026.",U.rdisp],["Risk.net: variance swaps and dispersion trades have long been popular with hedge funds and prop desks.",U.rvar]]},
+ {r:"der",t:3,a:"carry",n:"Box-spread income & autocallable ETFs",c:"der",p:[1],s:["deriv"],d:"Nasdaq's taxonomy now lists autocallable and box-spread income ETFs alongside covered calls and put-writes.",e:[["Nasdaq special report on options ETFs, Feb 2026.",U.nasdoc]]},
+
+ // ---------- Options pricing & volatility
+ {r:"opt",t:1,a:"hedge",n:"Black-Scholes-Merton pricing",c:"der",p:[5,"My judgment. The 2026 Journal of Financial Stability paper on deep hedging calls BS the most commonly used framework for option pricing and hedging.",U.dh0],s:["deriv","quant"],d:"Price a European option from spot, strike, time, rate, dividend yield and one volatility input, assuming lognormal prices, constant volatility and continuous hedging. Real markets break those assumptions (jumps, skew, costs), so desks use it mainly as a quoting language: the market quotes implied volatility, and BSM converts it to a price."},
+ {r:"opt",t:1,a:"hedge",n:"Binomial trees & put-call parity",c:"der",p:[4],s:["deriv"],d:"Value options step by step on a price tree, which handles early exercise (American options) and discrete dividends. Put-call parity ties calls, puts, the stock and a bond together, and flags mispricing when it breaks."},
+ {r:"opt",t:1,a:"hedge",n:"Greeks & delta-gamma-vega hedging",c:"der",p:[5],s:["deriv","quant"],d:"Measure a book by its sensitivities: delta (price), gamma (change in delta), vega (volatility), theta (time decay), rho (rates). Market makers keep delta near zero and manage gamma and vega within limits.",f:[["JS","Jane Street's reported 17% of the US retail options market makes risk management of this kind central to its business.",U.js]]},
+ {r:"opt",t:1,a:"hedge",n:"Implied vs realised volatility",c:"der",p:[4],s:["deriv","quant"],d:"Compare what options price in (implied volatility) with what the market then delivers (realised). On average implied has run above realised, which is the premium that option sellers collect and option buyers pay."},
+ {r:"opt",t:2,a:"hedge",n:"Volatility surface, skew & local / stochastic vol",c:"der",p:[4],s:["deriv","quant"],d:"Implied volatility varies by strike and expiry, so dealers fit a whole surface. Local-volatility, Heston and SABR models match that surface and price exotics consistently with vanilla quotes. Skew (puts costing more than calls) is the visible sign."},
+ {r:"opt",t:2,a:"hedge",n:"0DTE & short-dated index options",c:"der",p:[4,"Cboe: SPX 0DTE averaged 2.3M contracts a day in 2025, 59% of SPX volume, and hit a record 66.2% in July 2026.",U.cboe25],s:["deriv","micro"],d:"Options that expire the same day, now a large share of index flow. Gamma is huge and decay is fast, so they work as intraday direction bets, income sales or event hedges. Hedging them is hard because the delta moves within hours.",e:[["OCC and Cboe via Traders Magazine: 0DTE was 24.1% of all US listed options volume in 2025, up from 21.5% in 2024.",U.tm25],["Cboe Q3 2026: market-wide 0DTE hit a record 24.2M contracts a day, about 36% of options volume, and 56% of index options flow.",U.cboeq3],["Cboe Q2 2026: SPX 0DTE volume has nearly tripled since early 2024 while average trade size has fallen.",U.cboeq2],["Cboe, July 2026: SPX 0DTE reached a record 66.2% of SPX volume.",U.cboejul]]},
+ {r:"opt",t:2,a:"carry",n:"Short-volatility carry via QIS",c:"der",p:[2],s:["deriv","quant"],d:"Systematic sale of options on rules-based indices that try to harvest the implied-versus-realised gap while limiting the tail loss, packaged by banks as quant investment strategies.",e:[["Risk.net: hedge funds piling into short-vol QIS options, described as a new twist on capturing the vol premium.",U.rqis]]},
+ {r:"opt",t:2,a:"hedge",n:"Variance & volatility swaps",c:"der",p:[2],s:["deriv","quant"],d:"Trade realised variance (or volatility) directly against a fixed strike, with no delta hedging needed. Used by hedge funds and dealers to take pure volatility views, and as the building block of dispersion trades.",e:[["Risk.net: variance swaps and dispersion trades have been very popular with hedge funds and prop desks, and losses in spikes have been large.",U.rvar]]},
+ {r:"opt",t:3,a:"new",n:"Deep hedging (machine-learned hedging)",c:"der",p:[1],s:["quant","tech","deriv"],d:"Train a neural network to choose hedge ratios directly, with transaction costs and risk limits built in, instead of using BSM deltas. Early, but studied widely and being built inside at least one large dealer.",f:[["JPM","Risk.net reports JP Morgan quants are building 'deep hedging 2.0', an ML engine that learns to hedge any book of options.",U.dhjpm]],e:[["Buehler et al. introduced deep hedging for portfolios of derivatives with frictions such as costs and liquidity limits.",U.dh],["HEC Montreal: deep hedging using implied-volatility-surface information outperformed conventional delta hedging, more so with transaction costs.",U.dhhec],["Journal of Financial Stability 2026 applies deep RL to hedging 0DTE options.",U.dh0]]},
+
+ // ---------- Pricing models & credit math
+ {r:"cm",t:1,a:"rv",n:"Cost-of-carry pricing for forwards & futures",c:"der",p:[5],s:["deriv","econ"],d:"Fair forward price equals spot plus financing and storage, minus income. When futures drift from that value, arbitrageurs trade the basis, which is also how index and Treasury futures stay tied to cash markets."},
+ {r:"cm",t:1,a:"risk",n:"Duration, convexity & key-rate durations",c:"fi",p:[5],s:["econ","quant"],d:"Estimate a bond's price change for a yield move, then correct for curvature. Key-rate durations show which part of the curve a position is exposed to. The standard risk language on every fixed-income desk."},
+ {r:"cm",t:1,a:"risk",n:"Term-structure models (Vasicek, CIR, Hull-White)",c:"fi",p:[4],s:["econ","quant"],d:"Model how interest rates move over time so that bonds, swaptions and callable bonds can be priced consistently and risk can be simulated."},
+ {r:"cm",t:1,a:"rv",n:"Option-adjusted spread & callable / MBS analytics",c:"fi",p:[4],s:["econ","quant"],d:"Strip the value of embedded options (calls, prepayments) out of a bond's spread to compare it fairly with others. Essential for mortgage-backed securities and callable corporates."},
+ {r:"cm",t:1,a:"fund",n:"Structural & reduced-form credit models",c:"fi",p:[3],s:["fsa","quant"],d:"Merton-style models treat equity as an option on the firm's assets, so leverage and asset volatility drive default risk. Reduced-form models use observed spreads to back out default intensity."},
+ {r:"cm",t:1,a:"fund",n:"Securitisation & tranche analysis",c:"fi",p:[3],s:["fsa","econ"],d:"Read the waterfall, credit enhancement and collateral behind ABS, CMBS and CLO tranches to see who is hit first when losses arrive."},
+ {r:"cm",t:2,a:"hedge",n:"CDS & credit-index trading (CDX, iTraxx)",c:"fi",p:[4,"ISDA: total CDS trading hit a record $41.8tn in 2025, with CDX.NA.IG and iTraxx Europe about three quarters of index activity.",U.isdacds],s:["econ","quant"],d:"Buy or sell default protection on one name or a basket. Index CDS is the quick way to hedge or express a broad credit view. Single-name activity is thinner and concentrated in a few contracts.",e:[["ISDA Q1 2026: index credit derivatives traded notional rose 39.8%, driven by CDX IG.",U.isdaq1],["LCH CDSClear Q1 2026: CDX and iTraxx average daily volume of US$18.9bn, up 15% on the year.",U.lchq1],["Risk.net: a few AI-related names drove much of the recent single-name CDS volume.",U.rcds]]},
+
+ // ---------- Behavioural finance and optimisation (portfolio row)
+ {r:"pm",t:1,a:"risk",n:"Market efficiency & behavioural finance",c:"eth",p:[4],s:["econ","quant"],d:"The efficient-market debate decides whether active management can pay. Behavioural finance catalogues biases (loss aversion, overconfidence, herding) that explain anomalies and client mistakes. Used in client advice as much as in trading."},
+ {r:"pm",t:1,a:"risk",n:"Black-Litterman & views-based allocation",c:"pm",p:[3],s:["quant"],d:"Start from market-implied returns and tilt them toward your views with a stated confidence, which avoids the extreme weights that plain mean-variance optimisation produces."},
+ // ---------- Wealth
+ {r:"wlt",t:1,a:"plan",n:"Target-date glide paths",c:"pm",p:[5],s:["econ"],d:"Shift from stocks to bonds as a retirement date approaches."},
+ {r:"wlt",t:1,a:"plan",n:"Goal-based planning",c:"pm",p:[4],s:["econ"],d:"Fund each goal with its own time horizon and risk level."},
+ {r:"wlt",t:1,a:"plan",n:"Withdrawal & sequence-risk planning",c:"pm",p:[4],s:["econ","quant"],d:"Choose spending rules that survive a bad run of returns early in retirement."},
+ {r:"wlt",t:1,a:"plan",n:"Asset location & tax-loss harvesting",c:"pm",p:[3],s:["econ"],d:"Hold tax-inefficient assets in sheltered accounts and realize losses to offset gains."},
+ {r:"wlt",t:2,a:"pass",n:"Direct indexing",c:"pm",p:[3,"Cerulli: direct indexing reached $864.3bn at end-2024 and was projected to pass $1tn in 2026.",U.cerulli],s:["quant","econ"],d:"Own the index's stocks directly in a personal account to harvest losses and customize exposures.",f:[["MS","Morgan Stanley's Parametric managed about 250,000 accounts and over $680bn at 31 March 2026, including direct indexing and tax-managed SMAs.",U.msparam]]},
+ {r:"wlt",t:3,a:"new",n:"AI-personalised portfolios",c:"pm",p:[1],s:["quant","tech"],d:"Bespoke interfaces and curated market intelligence aimed at individual investors.",e:[["Pepperstone, trends set to reshape trading.",U.pepper]]}
+];
+S.forEach(function(x,i){x.id=i;x.f=x.f||[];x.e=x.e||[];x.stars=x.p[0]});
+
+var ROWINFO={
+ fi:"Government and corporate bonds, bond futures, interest-rate swaps, CDS, MBS and ABS, bond ETFs and funds.",
+ eq:"Cash stocks, index and single-stock futures, listed options, ETFs, and swaps or CFDs for synthetic exposure.",
+ alt:"Private equity, credit and real-estate funds, direct deals, secondaries, convertibles, and listed or interval-fund wrappers.",
+ fx:"Spot, forwards, FX swaps, currency options and futures, and non-deliverable forwards for restricted currencies.",
+ cmd:"Futures and options on energy, metals and agriculture, commodity ETFs, swaps, and physical positions.",
+ ma:"Futures and ETFs across asset classes, swaps, and fund-of-funds or outsourced mandates that blend them.",
+ ex:"Exchanges, dark pools and alternative venues, dealer RFQ platforms, execution algorithms and smart order routers.",
+ dig:"Spot crypto, crypto ETFs, tokenized funds and collateral, and event or prediction contracts.",
+ val:"Stocks and credits, chosen by reading filings, building models and tracking estimates and alternative data.",
+ pm:"The whole portfolio: allocation, risk limits, rebalancing rules and performance measurement across every holding.",
+ der:"Futures, swaps, listed options and structured option ETFs, used to reshape risk rather than to take a view.",
+ opt:"Listed and over-the-counter options, VIX products, and variance or volatility swaps.",
+ cm:"Bonds, swaps, CDS, structured tranches and futures, valued with pricing models and risk systems.",
+ wlt:"Model portfolios, funds, tax wrappers and income products matched to a client's goals."};
+var APPINFO={
+ fund:{data:"Financial statements, consensus estimates, industry and channel data, management commentary.",risk:"Value traps, accounting that flatters reality, and theses that take years to be recognised, or never are."},
+ tech:{data:"Prices, volumes and trend signals. Little else is needed.",risk:"Whipsaws in sideways markets, sharp momentum reversals, and crowding when many follow the same signal."},
+ quant:{data:"Long, clean histories of prices, fundamentals and factor data, plus a rigorous backtesting set-up.",risk:"Overfitting, crowded factors, regime changes, and data errors that look like alpha."},
+ macro:{data:"Growth, inflation, rates, policy and positioning data, read as a story across countries.",risk:"Timing: a right view can lose money for a long while, and policy surprises and leverage magnify it."},
+ rv:{data:"Yield curves, basis and spread series, funding costs, and the relationships between similar instruments.",risk:"Spreads can widen before they converge, and leverage plus funding stress can force an exit at the worst moment."},
+ carry:{data:"Yields, forward curves and implied-volatility levels, compared with what then happens.",risk:"Steady small gains followed by rare large losses, especially when everyone holds the same trade."},
+ event:{data:"Deal terms, filings, court and regulatory timelines, and spreads against fair value.",risk:"A deal breaks, drags on or meets a regulator. Outcomes are close to binary and tend to cluster in bad markets."},
+ pass:{data:"Index rules, fees, tracking error and allocation targets.",risk:"No protection from market falls, concentration in the largest index weights, and moving the allocation at the wrong time."},
+ hedge:{data:"Option chains, volatility surfaces, Greeks, correlations, and funding or margin terms.",risk:"Model risk, gaps that jump through a hedge, the steady cost of protection, and short-gamma losses in violent moves."},
+ exec:{data:"Order-book and trade data, venue statistics, and client flow.",risk:"Market impact, adverse selection, inventory losses and outages."},
+ risk:{data:"Return histories, covariances, exposures and stress scenarios.",risk:"Models that work in calm markets and fail in stress when correlations jump, plus false precision."},
+ priv:{data:"Manager reports, appraisals, fund documents and cash-flow schedules.",risk:"Illiquidity, infrequent and smoothed valuations, leverage and fee drag."},
+ plan:{data:"Client goals, spending, tax rules, time horizon and longevity assumptions.",risk:"Behaviour under stress, sequence-of-returns risk, longevity, and changes in tax rules."},
+ new:{data:"Venue and rail data, new rule text, and early usage statistics.",risk:"Immature rules, thin liquidity, operational and legal uncertainty, and hype running ahead of real use."}};
+var st={sel:0,tier:{1:true,2:true,3:true},firm:"",skill:"",cfa:"",who:"",cap:"",min:0,sort:true,view:"tree",mode:"row",row:"eq",app:"",open:{eq:true}};
+S.forEach(function(x){if(x.r==="eq")st.open["eq|"+x.a]=true});
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function stars(n){var s="";for(var i=1;i<=5;i++)s+=i<=n?"★":"☆";return s}
+function firms(x){var seen={},o=[];x.f.forEach(function(a){if(!seen[a[0]]){seen[a[0]]=1;o.push(a[0])}});return o}
+function match(x){
+  if(!st.tier[x.t])return false;
+  if(st.hits&&!st.hits[x.id])return false;
+  if(x.stars<st.min)return false;
+  if(st.skill&&x.s&&x.s.indexOf(st.skill)<0)return false;
+  if(st.cfa&&x.a!==st.cfa)return false;
+  if(st.who&&whoOf(x).indexOf(st.who)<0)return false;
+  if(st.cap){var cc=comboOf(x);if(!cc||(st.cap==="S"?cc.cap!=="S":cc.cap==="L"))return false}
+  if(st.firm==="any"&&!x.f.length)return false;
+  if(st.firm&&st.firm!=="any"&&firms(x).indexOf(st.firm)<0)return false;
+  return true;
+}
+function rowName(id){return ROWS.filter(function(r){return r[0]===id})[0][1]}
+function sorted(list){return st.sort?list.slice().sort(function(a,b){return b.stars-a.stars||a.n.localeCompare(b.n)}):list}
+
+function stats(){
+  var n=S.length,c=[0,0,0,0],f=0,codes={};
+  S.forEach(function(x){c[x.t]++;if(x.f.length)f++;firms(x).forEach(function(k){codes[k]=1})});
+  var shown=S.filter(match).length;
+  $("stats").innerHTML='<span><b>'+n+'</b> methods</span><span><b>'+c[1]+'</b> foundational</span><span><b>'+c[2]+'</b> at scale</span><span><b>'+c[3]+'</b> cradle</span><span><b>'+f+'</b> with a named firm</span><span><b>'+Object.keys(codes).length+'</b> firms</span><span>showing <b>'+shown+'</b></span>';
+}
+function renderMap(){
+  var h='<div class="grid" role="table" aria-label="Strategy map"><div class="colh"></div>';
+  [1,2,3].forEach(function(t){h+='<div class="colh"><div class="nm"><span class="sw t'+t+'"></span>'+TIERS[t][0]+'</div><div class="sub">'+TIERS[t][1]+'</div></div>'});
+  ROWS.forEach(function(r){
+    if(r[3])h+='<div class="grp">'+esc(r[3])+'</div>';
+    h+='<div class="rowh">'+esc(r[1])+(r[2]?'<small>'+esc(r[2])+'</small>':'')+'</div>';
+    [1,2,3].forEach(function(t){
+      var items=sorted(S.filter(function(x){return x.r===r[0]&&x.t===t}));
+      h+='<div class="cell" data-tier="'+TIERS[t][0]+'">';
+      if(!items.length)h+='<span class="none">Nothing credible found yet</span>';
+      items.forEach(function(x){
+        var fs=firms(x),pills=fs.slice(0,2).map(function(k){return '<span class="fp">'+k+'</span>'}).join('')+(fs.length>2?'<span class="fp">+'+(fs.length-2)+'</span>':'');
+        h+='<button class="chip t'+t+(match(x)?'':' dim')+'" data-id="'+x.id+'" aria-pressed="'+(st.sel===x.id)+'" title="'+esc(x.n)+', '+x.stars+' of 5 stars">'+esc(x.n)+pills+'<span class="st" aria-hidden="true">'+stars(x.stars)+'</span></button>';
+      });
+      h+='</div>';
+    });
+  });
+  $("mapview").innerHTML=h+'</div>';
+}
+function renderTable(){
+  var h='<table><thead><tr><th>Group</th><th>Maturity</th><th>Method</th><th>Common</th><th>Firms</th><th>Approach</th><th>Skills</th></tr></thead><tbody>';
+  var order=ROWS.map(function(r){return r[0]});
+  S.filter(match).sort(function(a,b){return order.indexOf(a.r)-order.indexOf(b.r)||a.t-b.t||b.stars-a.stars}).forEach(function(x){
+    h+='<tr><td>'+esc(rowName(x.r))+'</td><td>'+TIERS[x.t][0]+'</td><td>'+esc(x.n)+'</td><td><span class="st" style="font-size:12px;color:var(--ink)">'+stars(x.stars)+'</span></td><td>'+firms(x).join(', ')+'</td><td>'+APP[x.a]+'</td><td>'+x.s.map(function(k){return SK[k]}).join(', ')+'</td></tr>';
+  });
+  $("tabview").innerHTML=h+'</tbody></table>';
+}
+function renderDetail(){
+  var x=S[st.sel],el=$("detail");el.style.setProperty("--c",'var(--t'+x.t+')');
+  var h='<div class="meta"><span class="sw t'+x.t+'"></span><span>'+TIERS[x.t][0]+'</span><span>'+esc(rowName(x.r))+'</span><span>'+APP[x.a]+'</span></div>';
+  h+='<h2>'+esc(x.n)+'</h2><div class="meta"><span class="st" aria-label="'+x.stars+' of 5 stars">'+stars(x.stars)+'</span><span>'+STARW[x.stars]+'</span></div>';
+  h+='<p>'+esc(x.d)+'</p>';
+  h+='<div class="skills" aria-label="Skills needed">'+x.s.map(function(k){return '<span>'+SK[k]+'</span>'}).join('')+'</div>';
+  var ev='';
+  var basis=x.p[1]?esc(x.p[1])+(x.p[2]?' <a href="'+x.p[2]+'" target="_blank" rel="noopener">Source</a>':''):'My judgment, no single dataset.';
+  ev+='<div class="ev"><b>Why '+x.stars+' stars</b>'+basis+'</div>';
+  x.f.forEach(function(a){ev+='<div class="ev"><b>'+FIRMS[a[0]]+'</b>'+esc(a[1])+' <a href="'+a[2]+'" target="_blank" rel="noopener">Source</a></div>'});
+  x.e.forEach(function(a){ev+='<div class="ev"><b>Market evidence</b>'+esc(a[0])+' <a href="'+a[1]+'" target="_blank" rel="noopener">Source</a></div>'});
+  if(!x.f.length&&!x.e.length&&x.t===1)ev+='<div class="ev"><b>Source</b>Standard textbook material, not sourced here.</div>';
+  h+='<div class="evs">'+ev+takesHtml(x)+'</div>';
+  el.innerHTML=h;
+}
+var SYN={
+ "Multi-factor / smart beta":"factor model factor investing fama french value size quality low volatility style premia",
+ "Factor risk models":"factor model barra multi-factor risk attribution style exposures",
+ "Systematic equity L/S & stat-arb":"statistical arbitrage pairs trading market neutral quant",
+ "Momentum":"trend relative strength winners losers",
+ "Technical & chart patterns":"technical analysis charting support resistance moving average pattern recognition",
+ "Trend-following CTAs":"cta managed futures trend momentum",
+ "Managed futures / systematic macro":"cta trend following",
+ "FX trend following":"currency momentum cta",
+ "Black-Scholes-Merton pricing":"bsm black scholes option pricing model",
+ "Greeks & delta-gamma-vega hedging":"delta gamma vega theta options risk",
+ "Free-cash-flow / DCF valuation":"dcf discounted cash flow intrinsic value fcf",
+ "Dividend discount model":"ddm",
+ "Residual income / EVA":"economic value added",
+ "Piotroski F-score & Altman Z":"fscore z-score bankruptcy distress",
+ "Value at Risk & stress testing":"var risk scenario",
+ "CDS & credit-index trading (CDX, iTraxx)":"credit default swap cds index",
+ "Mean-variance optimization":"markowitz efficient frontier optimiser",
+ "Risk parity":"all weather equal risk contribution",
+ "Market making":"liquidity provision spread bid offer",
+ "Covered-call / equity premium income":"buy-write overwriting option income",
+ "Volatility carry & risk premia":"short vol vix variance risk premium",
+ "Tail-risk hedging":"black swan crash protection puts",
+ "Direct indexing":"tax-loss separately managed account sma",
+ "Portfolio trading":"basket bond etf trading list",
+ "Spot bitcoin & crypto ETFs":"crypto btc",
+ "Deep hedging (machine-learned hedging)":"machine learning ai neural reinforcement",
+ "AI reading of filings & earnings calls":"ai llm nlp machine learning",
+ "Agentic AI portfolio assistants":"ai llm agents artificial intelligence",
+ "AI agents in execution":"ai llm agents artificial intelligence",
+ "AI-personalised portfolios":"ai llm artificial intelligence",
+ "Immunization & LDI":"liability driven pension duration matching",
+ "Roll-down the yield curve":"rolldown carry curve",
+ "Covered interest parity":"cip basis forward",
+ "Carry trade":"interest rate differential",
+ "Convertible arbitrage":"converts",
+ "Event-driven & merger arbitrage":"merger arb m&a deal spread",
+ "Private credit / direct lending":"private debt",
+ "Target-date glide paths":"tdf lifecycle",
+ "Black-Litterman & views-based allocation":"bayesian allocation",
+ "Market efficiency & behavioural finance":"emh anomalies biases",
+ "Variance & volatility swaps":"vol swap",
+ "0DTE & short-dated index options":"zero day expiry 0dte",
+ "Option-adjusted spread & callable / MBS analytics":"oas prepayment"};
+var COMBO={"fi|carry": {"h": "Buy a longer bond on an upward-sloping curve and earn the yield plus the price gain as it rolls down to a shorter maturity. Done in Treasuries, swaps and credit.", "d": "Yield curve, forward rates, funding or repo costs.", "w": "A curve shift or rate spike wipes out the roll gain. The trade looks safe until the curve moves.", "who": "IND AM HF DLR INS", "cap": "S", "dc": "L", "tm": "1"}, "fi|macro": {"h": "A direct view on rates: own long Treasuries or futures if you expect yields to fall, or as a hedge against recession.", "d": "Inflation, growth, central-bank path, term-premium estimates, positioning.", "w": "Duration losses when inflation or the term premium surprises higher. The recession hedge fails when stocks and bonds fall together.", "who": "IND AM HF DLR INS", "cap": "S", "dc": "L", "tm": "1"}, "fi|risk": {"h": "Shape the maturity exposure (ladder, barbell, bullet) or match asset duration to liabilities (LDI) so a rate move hits both sides equally.", "d": "Liability cash flows, the yield curve, duration and convexity measures.", "w": "Assets and liabilities drift apart when the curve twists, and leveraged LDI gets margin calls in a sharp rate rise.", "who": "IND AM INS", "cap": "M", "dc": "M", "tm": "S"}, "fi|fund": {"h": "Pick issuers whose balance sheets can carry the spread: leverage, coverage, covenants and where in the capital structure you sit.", "d": "Financial statements, bond and loan documents, ratings, spread history.", "w": "The spread pays for default and downgrade risk but not for a turn in the cycle, and illiquid bonds are hard to sell when you need to.", "who": "AM HF DLR INS", "cap": "M", "dc": "M", "tm": "S"}, "fi|rv": {"h": "Trade the gap between related instruments: curve and butterfly spreads, swap spreads, futures-versus-cash basis, agency MBS versus Treasuries.", "d": "Yield curves, futures conversion data, repo and funding rates, prepayment models.", "w": "Convergence is slow, and the leverage needed to make small spreads pay can force an exit in a funding squeeze.", "who": "HF DLR", "cap": "L", "dc": "H", "tm": "L"}, "fi|pass": {"h": "Own bonds through index funds and ETFs. Active bond ETFs are a growing wrapper for credit and core-plus managers.", "d": "Index rules, fees, tracking difference, ETF premium or discount to net asset value.", "w": "Index funds hold more of the biggest issuers, and ETF prices can drift from the bonds underneath when bond trading dries up.", "who": "IND AM INS", "cap": "S", "dc": "L", "tm": "1"}, "fi|exec": {"h": "Trading venues where many buyers and sellers meet at a mid price, instead of asking a dealer for a quote.", "d": "Trade and quote data across venues, dealer axes.", "w": "Liquidity stays thin in less-traded bonds, and results depend on how many others use the same platform.", "who": "AM HF DLR", "cap": "M", "dc": "M", "tm": "S"}, "eq|fund": {"h": "Research companies, value them, buy the cheap or high-quality ones, and sell when the thesis plays out or breaks.", "d": "Filings, consensus estimates, management meetings, industry data.", "w": "Value traps, slow re-rating, and being right about the business but wrong about the price paid.", "who": "IND AM HF INS", "cap": "S", "dc": "M", "tm": "1"}, "eq|tech": {"h": "Buy recent winners and sell recent losers (momentum), or trade chart patterns and moving-average rules.", "d": "Price and volume histories.", "w": "Momentum crashes when markets turn sharply, and chart patterns are hard to tell apart from noise once costs are included.", "who": "IND AM HF", "cap": "S", "dc": "L", "tm": "1"}, "eq|pass": {"h": "Own the market through index funds and ETFs, sized by the allocation, at the lowest cost.", "d": "Index methodology, fees, tracking error.", "w": "You take full market risk, with growing concentration in the largest stocks.", "who": "IND AM INS", "cap": "S", "dc": "L", "tm": "1"}, "eq|quant": {"h": "Rules-based tilts to value, momentum, quality, low volatility and size, or market-neutral baskets built from statistical signals (factor models, stat-arb).", "d": "Long, clean price and fundamentals histories, factor and risk-model data, stock-borrow costs.", "w": "Factors go through long droughts, crowded trades unwind together, and backtests overstate what is real.", "who": "AM HF", "cap": "M", "dc": "M", "tm": "S"}, "eq|carry": {"h": "Sell call options against a stock or index holding to collect premium, usually through an income ETF or an overlay.", "d": "Option prices, implied volatility, dividends.", "w": "You keep the downside but cap the upside, so a sharp rally leaves you behind.", "who": "IND AM INS", "cap": "S", "dc": "L", "tm": "1"}, "eq|event": {"h": "Trade the outcome of corporate events: buy the target in a merger and hedge, play spin-offs, tender offers and index changes.", "d": "Deal terms, filings, antitrust timelines, financing news.", "w": "A deal breaks and the stock falls far more than the spread you were paid, and regulators can drag timelines out.", "who": "AM HF", "cap": "M", "dc": "M", "tm": "S"}, "eq|new": {"h": "Trading outside regular hours or around the clock on new overnight venues and extended sessions.", "d": "Venue volumes, quote depth, news timing.", "w": "Thin order books, wider spreads and gaps at the open, and best-price rules that differ across venues.", "who": "IND AM HF DLR", "cap": "S", "dc": "L", "tm": "1"}, "alt|priv": {"h": "Commit capital to private funds or deals (buyouts, real estate, infrastructure, private credit) and wait for the cash flows.", "d": "Manager track records, fund terms, appraisals, cash-flow models.", "w": "Money is locked up, valuations lag the market, and fees are high, so it is hard to separate skill from leverage.", "who": "AM INS", "cap": "L", "dc": "M", "tm": "S"}, "alt|event": {"h": "Buy the debt or equity of companies in or near restructuring and work through the legal outcome.", "d": "Credit agreements, court filings, recovery waterfalls.", "w": "Legal timelines run long, recoveries disappoint, and positions are hard to exit in a bad market.", "who": "HF INS", "cap": "L", "dc": "H", "tm": "S"}, "alt|rv": {"h": "Buy a convertible bond, hedge the stock risk, and earn the bond's yield plus the option value.", "d": "Convertible terms, stock borrow, implied volatility.", "w": "Credit spreads widen or crowded funds de-lever together, so every leg moves against you at once.", "who": "HF", "cap": "L", "dc": "M", "tm": "S"}, "alt|risk": {"h": "Hedge fund platforms that run many small, risk-limited teams and move capital between them.", "d": "Team-level risk, factor and performance data.", "w": "The cost of a large team, and risk cuts or capital withdrawals that hit every team in a stress.", "who": "HF", "cap": "L", "dc": "H", "tm": "L"}, "fx|carry": {"h": "Borrow in a low-rate currency and hold a high-rate one to earn the rate gap.", "d": "Interest-rate differentials, forward points, volatility.", "w": "The high-yielder can fall and the funding currency jump in a risk-off move, erasing months of carry in days.", "who": "IND AM HF DLR", "cap": "S", "dc": "L", "tm": "1"}, "fx|rv": {"h": "Compare forward prices with spot and interest rates. Deviations show up as the cross-currency basis.", "d": "Forward points, cross-currency basis, dollar funding rates.", "w": "The deviation mostly reflects balance-sheet cost, not free money, and it widens when funding is tight.", "who": "HF DLR", "cap": "L", "dc": "M", "tm": "L"}, "fx|macro": {"h": "Take views on currencies from valuation (purchasing-power parity) or from differences in central-bank policy, growth and trade.", "d": "Rates, inflation, current account, policy statements, positioning.", "w": "Currencies can stay far from fair value for years, and policy surprises or intervention move prices fast.", "who": "IND AM HF INS", "cap": "M", "dc": "L", "tm": "S"}, "fx|tech": {"h": "Follow price trends across currency pairs with simple rules.", "d": "FX price histories.", "w": "Range-bound markets whipsaw trend signals, and trends can reverse after a central-bank shift.", "who": "IND AM HF", "cap": "S", "dc": "L", "tm": "1"}, "fx|quant": {"h": "Run FX models that combine carry, value, momentum and flow signals, often inside a bank or fund platform.", "d": "Spot and forward history, rates, trade and flow data.", "w": "Signals crowd and decay, and costs matter in less liquid pairs.", "who": "AM HF DLR", "cap": "M", "dc": "M", "tm": "S"}, "cmd|carry": {"h": "Earn or pay the roll between futures months: backwardation pays the holder, contango costs them.", "d": "Futures curves, inventories, storage costs.", "w": "The curve shape flips with inventories, and the roll cost can eat the return of a long-only fund in contango.", "who": "IND AM HF", "cap": "S", "dc": "L", "tm": "1"}, "cmd|rv": {"h": "Trade spreads between months, grades or products (for example crude versus refined products) that physical economics tie together.", "d": "Futures curves, refinery margins, freight, inventories.", "w": "Physical bottlenecks in storage and logistics break the relationships, and margins rise in a squeeze.", "who": "HF DLR", "cap": "L", "dc": "H", "tm": "S"}, "cmd|fund": {"h": "Forecast supply, demand and inventories for a commodity and trade the gap to futures prices.", "d": "Production, inventory, weather, shipping, satellite and trade data.", "w": "Data arrives late and gets revised, and a policy or weather shock can overrule a correct model.", "who": "AM HF", "cap": "M", "dc": "H", "tm": "S"}, "cmd|tech": {"h": "Systematic trend following in commodity futures, a classic CTA return source.", "d": "Futures price histories, contract roll rules.", "w": "Choppy markets cost money for long stretches, and many CTAs hold similar positions and exit together.", "who": "AM HF", "cap": "M", "dc": "L", "tm": "S"}, "cmd|macro": {"h": "Trade energy and metals as a view on growth, inflation, the dollar and geopolitics.", "d": "Macro data, PMIs, inventories, Chinese demand indicators, policy news.", "w": "Geopolitical shocks can reverse as quickly as they appear, and positioning is crowded around the consensus story.", "who": "AM HF", "cap": "M", "dc": "M", "tm": "S"}, "cmd|new": {"h": "Trade carbon allowances and credits created by emissions regulation and voluntary markets.", "d": "Allowance supply schedules, policy rules, compliance demand.", "w": "Prices move with policy changes, and voluntary credit quality varies widely.", "who": "AM HF DLR", "cap": "M", "dc": "M", "tm": "S"}, "ma|pass": {"h": "Set a long-term mix (such as 60/40) or hand the whole portfolio to an outsourced CIO.", "d": "Return, risk and correlation assumptions, liabilities, fees.", "w": "Stocks and bonds fell together in the 2022 inflation shock, so the mix did not diversify when it was needed.", "who": "IND AM INS", "cap": "S", "dc": "L", "tm": "1"}, "ma|macro": {"h": "Tilt between asset classes on the economic cycle, or run a discretionary global macro book across rates, FX, equities and commodities.", "d": "Macro data, central-bank paths, valuation and positioning measures.", "w": "Timing is hard: tilts can be wrong for years, and leveraged macro books suffer when correlations shift.", "who": "AM HF INS", "cap": "M", "dc": "M", "tm": "S"}, "ma|risk": {"h": "Size each asset by its risk, not its capital, often with leverage on lower-risk assets such as bonds.", "d": "Volatility and correlation estimates, financing costs.", "w": "Rising rates and rising correlations hit bonds and stocks together, and leverage forces selling in a spike.", "who": "AM HF INS", "cap": "L", "dc": "M", "tm": "S"}, "ma|tech": {"h": "Systematic trend and macro signals across futures on rates, equity indices, currencies and commodities.", "d": "Futures histories, roll data, risk estimates.", "w": "Reversals after long trends, and many funds crowd the same trades.", "who": "AM HF", "cap": "M", "dc": "M", "tm": "S"}, "ma|carry": {"h": "Collect risk premia such as selling options (volatility carry) across markets, usually inside a diversified fund.", "d": "Implied versus realised volatility, term structures.", "w": "Rare large losses when volatility spikes. The premium is small relative to the crash risk.", "who": "AM HF", "cap": "M", "dc": "M", "tm": "S"}, "ma|new": {"h": "Early ideas: using prediction-market prices as signals, or AI agents that assemble and rebalance portfolios.", "d": "Prediction-market quotes, portfolio and market data feeds.", "w": "Thin markets, unclear edge, and no settled answer on supervising what an agent does.", "who": "IND AM HF", "cap": "S", "dc": "L", "tm": "S"}, "ex|exec": {"h": "Get trades done at a good price: algorithms, market making, best-execution reviews, bond portfolio trading.", "d": "Tick and order-book data, venue statistics, client flow, cost benchmarks.", "w": "Market impact and information leakage, adverse selection for market makers, and outages.", "who": "AM HF DLR", "cap": "L", "dc": "H", "tm": "L"}, "ex|rv": {"h": "Trade ETF shares against the underlying basket and keep the two aligned through creation and redemption.", "d": "Basket composition, ETF and constituent quotes, creation costs.", "w": "Gaps close fast, so only low-cost, fast firms profit, and in stress the basket is hard to price.", "who": "HF DLR", "cap": "L", "dc": "H", "tm": "L"}, "ex|quant": {"h": "Systematic trading of corporate bonds using models and electronic venues.", "d": "Bond quotes, dealer runs, trade reports, reference data.", "w": "Thin trading makes signals hard to execute, and inventory sticks when the market turns.", "who": "HF DLR AM", "cap": "L", "dc": "H", "tm": "L"}, "ex|new": {"h": "AI agents that route, size and time orders.", "d": "Execution data, venue behaviour.", "w": "Decisions are harder to explain and best execution harder to prove, and failure modes under stress are new.", "who": "AM DLR", "cap": "M", "dc": "M", "tm": "S"}, "dig|new": {"h": "Crypto and tokenised assets on new rails: spot bitcoin ETFs, on-chain repo and collateral, tokenised funds, prediction markets, 24/7 trading.", "d": "On-chain data, venue and custody statistics, regulatory guidance.", "w": "Rules are still moving, liquidity is thin outside the largest assets, and custody and operational risk are new.", "who": "IND AM HF DLR INS", "cap": "M", "dc": "M", "tm": "S"}, "val|fund": {"h": "Read the statements, adjust for accounting choices, and value the company by cash flows, multiples or residual income. The same work spots earnings manipulation to short.", "d": "Annual reports, footnotes, segment data, consensus estimates, transcripts.", "w": "Model assumptions (growth, discount rate) drive the answer, and accounting red flags can take years to matter.", "who": "IND AM HF INS", "cap": "S", "dc": "M", "tm": "1"}, "val|quant": {"h": "Screen thousands of companies on quality, dividend, distress and earnings-surprise rules, and use alternative data to get ahead of reports.", "d": "Standardised fundamentals, estimates, alternative datasets with compliance controls.", "w": "Data-snooping, signal decay as others use the same data, and compliance risk around non-public information.", "who": "AM HF", "cap": "M", "dc": "H", "tm": "S"}, "val|new": {"h": "Use language models to read filings and calls, analyse tone and voice, and even write filings for machine readers.", "d": "Full-text filings, call audio and transcripts.", "w": "Model errors and false confidence, and signals that fade once everyone reads the same way.", "who": "IND AM HF", "cap": "S", "dc": "M", "tm": "S"}, "val|event": {"h": "Take a stake and press management on strategy, capital return or a sale.", "d": "Filings, shareholder lists, governance data, valuation work.", "w": "Campaigns are public, slow and costly, and boards and other holders can resist.", "who": "HF AM", "cap": "L", "dc": "M", "tm": "S"}, "pm|pass": {"h": "Write an investment policy, set the long-term mix, run a low-cost core with active satellites, or judge each asset by its contribution to the whole portfolio.", "d": "Objectives, constraints, liabilities, capital-market assumptions.", "w": "The policy mix gets set once and drifts from reality, and governance can fail at the worst moment.", "who": "IND AM INS", "cap": "M", "dc": "L", "tm": "S"}, "pm|risk": {"h": "Optimise the portfolio, budget risk, estimate Value at Risk and stress losses, rebalance, attribute performance, and test for crowding.", "d": "Position data, return histories, covariances, factor models.", "w": "Optimisers magnify estimation error, VaR understates tail losses, and correlations jump in a crisis.", "who": "AM HF INS", "cap": "M", "dc": "M", "tm": "S"}, "pm|hedge": {"h": "Pay a steady cost for protection against rare, large losses through put options, tail funds or trend overlays.", "d": "Option prices, skew, scenario analysis.", "w": "Years of premium bleed, and protection can be expensive when you need it or fail to pay out.", "who": "AM INS HF", "cap": "M", "dc": "M", "tm": "S"}, "der|hedge": {"h": "Use futures, swaps, puts and buffer structures to change duration, cut equity beta or limit losses without selling the holdings.", "d": "Futures curves, swap rates, option prices, margin rules.", "w": "Basis risk between the hedge and the holding, margin calls, and the cost of the hedge.", "who": "IND AM HF DLR INS", "cap": "S", "dc": "L", "tm": "S"}, "der|carry": {"h": "Packages that earn income from options or box spreads, such as autocallable and box-spread income funds.", "d": "Option prices, rates, product terms.", "w": "Complex payoffs, capped upside, and credit or call risks that buyers often do not see.", "who": "IND AM", "cap": "S", "dc": "L", "tm": "S"}, "opt|hedge": {"h": "Price options (Black-Scholes-Merton, trees), manage their Greeks, read the volatility surface, and trade short-dated and variance products.", "d": "Option chains, implied volatility, rates, dividends, realised volatility.", "w": "Model assumptions (constant volatility, no jumps) fail, and short-gamma positions lose fast in violent moves.", "who": "AM HF DLR", "cap": "L", "dc": "H", "tm": "S"}, "opt|rv": {"h": "Trade the gap between index and single-stock volatility, in effect implied correlation, often with variance swaps.", "d": "Option chains for the index and its components, correlation estimates.", "w": "Correlation spikes in selloffs, costs are high, and positions can be crowded.", "who": "HF DLR", "cap": "L", "dc": "H", "tm": "S"}, "opt|carry": {"h": "Sell volatility systematically through rules-based strategies packaged by banks.", "d": "Option chains, volatility indices, tail-hedge prices.", "w": "Large drawdowns in a spike, even with tail-hedging features built in.", "who": "HF AM", "cap": "L", "dc": "M", "tm": "S"}, "opt|new": {"h": "Train machine-learning hedgers on simulated markets to set option hedges, with trading costs included.", "d": "Market simulators, option-surface histories.", "w": "Training data and simulators can mislead, and a black-box hedger is hard to validate and explain.", "who": "DLR HF", "cap": "L", "dc": "H", "tm": "L"}, "cm|rv": {"h": "Fair-value rules: a forward equals spot plus carry, and option-adjusted spreads compare bonds with embedded options.", "d": "Spot prices, rates, convenience yields, prepayment and call data.", "w": "Inputs such as prepayment speed and convenience yield are estimates, and a mispricing may reflect frictions, not opportunity.", "who": "AM HF DLR", "cap": "M", "dc": "M", "tm": "S"}, "cm|risk": {"h": "Measure rate risk with duration, convexity and key-rate exposures, and simulate rates with term-structure models.", "d": "Yield curves, bond cash flows, volatility surfaces.", "w": "Parallel-shift assumptions miss twists, and models calibrated to the past fail in regime changes.", "who": "AM HF DLR INS", "cap": "M", "dc": "M", "tm": "S"}, "cm|fund": {"h": "Value default risk from balance sheets (structural models) or from spreads (reduced-form), and read the waterfall of structured deals.", "d": "Financials, bond and loan documents, collateral performance.", "w": "Models treat defaults as smoother and less correlated than they are, and deal documents hide details.", "who": "AM HF DLR INS", "cap": "M", "dc": "H", "tm": "S"}, "cm|hedge": {"h": "Buy or sell default protection on one name or an index (CDX, iTraxx) to hedge or express a credit view.", "d": "CDS spreads, index series, bond-CDS basis, clearing data.", "w": "The basis can move against a hedge, single-name liquidity is thin, and roll and clearing costs add up.", "who": "AM HF DLR INS", "cap": "L", "dc": "M", "tm": "S"}, "wlt|plan": {"h": "Plan for a client's goals: glide paths, withdrawal rules, tax location and loss harvesting.", "d": "Goals, cash-flow needs, tax rules, longevity assumptions.", "w": "Behaviour in drawdowns, sequence-of-returns risk and changing tax rules.", "who": "IND AM", "cap": "S", "dc": "L", "tm": "1"}, "wlt|pass": {"h": "Own an index stock by stock in a personal account to harvest losses and tilt to preferences.", "d": "Index weights, tax lots, factor and ESG data.", "w": "Tracking error against the index, wash-sale rules and fees can outweigh the tax gain.", "who": "IND AM", "cap": "M", "dc": "M", "tm": "S"}, "wlt|new": {"h": "AI that builds and explains portfolios for each client.", "d": "Client data, product and model portfolios, suitability rules.", "w": "Suitability and explainability duties, data-privacy limits, and wrong advice presented confidently.", "who": "AM", "cap": "M", "dc": "M", "tm": "S"}};
+var WHO_OVR={"Technical & chart patterns": ["IND", "AM", "HF"], "Retail access to private markets": ["IND", "AM"], "Spot bitcoin & crypto ETFs": ["IND", "AM", "HF", "INS"], "Option spreads & straddles": ["IND", "AM", "HF", "DLR"], "Black-Scholes-Merton pricing": ["IND", "AM", "HF", "DLR", "INS"], "Binomial trees & put-call parity": ["IND", "AM", "HF", "DLR", "INS"], "Greeks & delta-gamma-vega hedging": ["IND", "AM", "HF", "DLR"], "0DTE & short-dated index options": ["IND", "AM", "HF", "DLR"], "Quality & dividend screens": ["IND", "AM", "HF"], "Piotroski F-score & Altman Z": ["IND", "AM", "HF"], "Rebalancing policy": ["IND", "AM", "INS"], "Market making": ["DLR", "HF"], "Retail options market making": ["DLR", "HF"], "Best execution & trade-cost analysis": ["AM", "HF", "DLR", "INS"], "Duration, convexity & key-rate durations": ["IND", "AM", "HF", "DLR", "INS"]};
+var WHO={IND:"Individual or small shop",AM:"Asset manager",HF:"Hedge fund or prop firm",DLR:"Dealer or bank desk",INS:"Pension, insurer or sovereign"};
+var CAPL={S:["Small","One person's account can do it"],M:["Moderate","Needs a fund-sized pool or an institutional mandate"],L:["Large","Needs a large fund or a dealer balance sheet"]};
+var DCL={L:["Low","Free or standard terminal data"],M:["Medium","Paid datasets or vendor feeds"],H:["High","Specialist feeds and data engineering"]};
+var TML={"1":["Solo","One person can run it"],S:["Small team","About 2 to 10 people"],L:["Large team","10 or more people"]};
+function comboOf(x){return COMBO[x.r+"|"+x.a]}
+function whoOf(x){var c=comboOf(x);return WHO_OVR[x.n]||(c?c.who.split(" "):[])}
+function takesHtml(x){
+  var c=comboOf(x);if(!c)return "";
+  return '<div class="ev wide"><b>What it takes (my judgment)</b><div class="tk"><div><small>Who can do it</small><div class="skills">'+whoOf(x).map(function(k){return '<span>'+WHO[k]+'</span>'}).join('')+'</div></div><div><small>Capital</small><strong>'+CAPL[c.cap][0]+'</strong> '+CAPL[c.cap][1]+'</div><div><small>Data</small><strong>'+DCL[c.dc][0]+'</strong> '+DCL[c.dc][1]+'</div><div><small>Team</small><strong>'+TML[c.tm][0]+'</strong> '+TML[c.tm][1]+'</div></div></div>';
+}
+var STOP={where:1,is:1,the:1,a:1,an:1,of:1,to:1,in:1,for:1,and:1,do:1,i:1,find:1,what:1,are:1,how:1,about:1,on:1,show:1,me:1};
+function searchHits(q){
+  var toks=q.toLowerCase().split(/[^a-z0-9&\-\/]+/).filter(function(t){return t&&!STOP[t]}).map(function(t){return t.length>3&&t.slice(-1)==="s"?t.slice(0,-1):t});
+  if(!toks.length)return null;
+  var res=S.map(function(x){
+    var n=(x.n+" "+(SYN[x.n]||"")).toLowerCase(),m=(APP[x.a]+" "+rowName(x.r)).toLowerCase(),d=(x.d+" "+(comboOf(x)?comboOf(x).h:"")).toLowerCase(),sc=0,all=true,any=0;
+    toks.forEach(function(t){var h=n.indexOf(t)>=0?3:m.indexOf(t)>=0?2:d.indexOf(t)>=0?1:0;if(h){sc+=h;any++}else all=false});
+    return {x:x,sc:sc,all:all,any:any};
+  }).filter(function(r){return r.any});
+  var full=res.filter(function(r){return r.all}),use=full.length?full:res;
+  use.sort(function(a,b){return b.sc-a.sc||b.x.stars-a.x.stars});
+  return {list:use.map(function(r){return r.x}),partial:!full.length};
+}
+function renderSearch(){
+  var el=$("qres");
+  if(!st.hitList){el.hidden=true;el.innerHTML="";return}
+  var L=st.hitList,h='';
+  if(!L.length){el.hidden=false;el.innerHTML='<div class="qh">No match. Try a broader word, like "option", "credit" or "trend".</div>';return}
+  h+='<div class="qh">'+L.length+' match'+(L.length===1?'':'es')+(st.hitPartial?' (closest, no exact match)':'')+'</div>';
+  L.slice(0,10).forEach(function(x){h+='<button class="qr" data-id="'+x.id+'"><span class="qn">'+esc(x.n)+'</span><span class="qp">'+esc(rowName(x.r))+' &rsaquo; '+esc(APP[x.a])+'</span><span class="st" aria-label="'+x.stars+' of 5 stars">'+stars(x.stars)+'</span></button>'});
+  if(L.length>10)h+='<div class="qh">+ '+(L.length-10)+' more, shown highlighted in the views below</div>';
+  el.hidden=false;el.innerHTML=h;
+}
+function goTo(id){
+  st.sel=id;st.mode="leaf";openPath(S[id]);render();
+  var n=st.view==="tree"?$("treesvg").querySelector('[data-key="leaf:'+id+'"]'):st.view==="map"?$("mapview").querySelector('.chip[data-id="'+id+'"]'):null;
+  if(n&&n.scrollIntoView)n.scrollIntoView({block:"center",behavior:"smooth"});
+}
+function doSearch(v){
+  var r=v.trim()?searchHits(v):null;
+  if(r){st.hitList=r.list;st.hitPartial=r.partial;st.hits={};r.list.forEach(function(x){st.hits[x.id]=1});
+    if(r.list.length<=15)r.list.forEach(openPath)}
+  else{st.hitList=null;st.hits=null}
+  renderSearch();render();
+}
+function openPath(x){st.open[x.r]=true;st.open[x.r+"|"+x.a]=true}
+function wrap(t,m){var w=t.split(" "),L=[],c="";w.forEach(function(a){if(c&&(c+" "+a).length>m){L.push(c);c=a}else c=c?c+" "+a:a});if(c)L.push(c);return L}
+function tlines(L,x,cy){var n=L.length,y0=cy-(n-1)*7+4.5,o='';L.forEach(function(l,i){o+='<text x="'+x+'" y="'+(y0+i*14)+'">'+esc(l)+'</text>'});return o}
+function lk(x1,y1,x2,y2,on){var m=(x1+x2)/2;return '<path class="lk'+(on?' on':'')+'" d="M'+x1+' '+y1+' C'+m+' '+y1+' '+m+' '+y2+' '+x2+' '+y2+'"/>'}
+function treeModel(){
+  var order=Object.keys(APP);
+  return ROWS.map(function(r){
+    var ms=S.filter(function(x){return x.r===r[0]}),by={};
+    ms.forEach(function(x){(by[x.a]=by[x.a]||[]).push(x)});
+    var apps=Object.keys(by).map(function(k){var l=by[k];return {k:k,list:sorted(l),mx:Math.max.apply(null,l.map(function(x){return x.stars}))}});
+    apps.sort(function(a,b){return st.sort?(b.mx-a.mx||b.list.length-a.list.length||order.indexOf(a.k)-order.indexOf(b.k)):order.indexOf(a.k)-order.indexOf(b.k)});
+    return {r:r,apps:apps,n:ms.length};
+  });
+}
+function renderTree(){
+  var X1=8,W1=220,X2=272,W2=250,X3=566,W3=420,TOT=994;
+  var tm=treeModel(),y=6,links='',nodes='';
+  var selK=st.mode==="leaf"?S[st.sel].r+"|"+S[st.sel].a:(st.mode==="pb"?st.row+"|"+st.app:"");
+  tm.forEach(function(R){
+    var rid=R.r[0];
+    if(R.r[3]){nodes+='<text class="gh" x="'+X1+'" y="'+(y+12)+'">'+esc(R.r[3])+'</text>';y+=24}
+    var ropen=!!st.open[rid],y0=y,acs=[];
+    if(ropen){
+      R.apps.forEach(function(A){
+        var ak=rid+"|"+A.k,aopen=!!st.open[ak],ay0=y,lcs=[];
+        var AL=wrap(APP[A.k],27),ah=14*AL.length+14;
+        if(aopen){
+          A.list.forEach(function(x){
+            var fs=firms(x),pills=fs.slice(0,2).concat(fs.length>2?["+"+(fs.length-2)]:[]);
+            var L=wrap(x.n,[46,41,37,32][pills.length]),h=14*L.length+14,cy=y+h/2,isSel=st.mode==="leaf"&&st.sel===x.id;
+            var inner='<rect class="tb t'+x.t+'" x="'+X3+'" y="'+(cy-h/2)+'" width="5" height="'+h+'" rx="2"/>'+tlines(L,X3+15,cy);
+            var sx=X3+W3-8;
+            inner+='<text class="tstar" x="'+sx+'" y="'+(cy+4.5)+'">'+stars(x.stars)+'</text>';
+            pills.forEach(function(c,i){var px=sx-66-34*(i+1);inner+='<g class="fpt"><rect x="'+px+'" y="'+(cy-8)+'" width="31" height="16" rx="4"/><text x="'+(px+15.5)+'" y="'+(cy+3.5)+'">'+esc(c)+'</text></g>'});
+            nodes+='<g class="nd l3 t'+x.t+(match(x)?'':' dim')+(isSel?' sel':'')+'" role="button" tabindex="0" data-t="leaf" data-id="'+x.id+'" data-key="leaf:'+x.id+'"><title>'+esc(x.n)+', '+x.stars+' of 5 stars</title><rect class="bx" x="'+X3+'" y="'+(cy-h/2)+'" width="'+W3+'" height="'+h+'" rx="6"/>'+inner+'</g>';
+            lcs.push([cy,isSel]);y+=h+6;
+          });
+          if(y-ay0<ah+6)y=ay0+ah+6;
+        }else y+=ah+6;
+        var acy=aopen?Math.max((lcs[0][0]+lcs[lcs.length-1][0])/2,ay0+ah/2):ay0+ah/2;
+        var aSel=st.mode==="pb"&&st.row===rid&&st.app===A.k,anyM=A.list.some(match);
+        var a='<text class="ch" x="'+(X2+10)+'" y="'+(acy+4)+'">'+(aopen?'▾':'▸')+'</text>'+tlines(AL,X2+24,acy)+'<text class="ct" x="'+(X2+W2-10)+'" y="'+(acy+4)+'" text-anchor="end">'+A.list.length+'</text>';
+        nodes+='<g class="nd l2'+(anyM?'':' dim')+(aSel?' sel':'')+'" role="button" tabindex="0" aria-expanded="'+aopen+'" data-t="app" data-r="'+rid+'" data-a="'+A.k+'" data-key="app:'+ak+'"><rect class="bx" x="'+X2+'" y="'+(acy-ah/2)+'" width="'+W2+'" height="'+ah+'" rx="6"/>'+a+'</g>';
+        if(aopen)lcs.forEach(function(l){links+=lk(X2+W2,acy,X3,l[0],l[1])});
+        acs.push([acy,ak===selK]);
+      });
+    }
+    var RL=wrap(R.r[1],21),rh=14*RL.length+14;
+    if(!ropen)y+=rh+6;else if(y-y0<rh+6)y=y0+rh+6;
+    var rcy=ropen?Math.max((acs[0][0]+acs[acs.length-1][0])/2,y0+rh/2):y0+rh/2;
+    var rSel=st.mode==="row"&&st.row===rid,rM=R.apps.some(function(A){return A.list.some(match)});
+    if(ropen)acs.forEach(function(a){links+=lk(X1+W1,rcy,X2,a[0],a[1])});
+    var rn='<text class="ch" x="'+(X1+10)+'" y="'+(rcy+4)+'">'+(ropen?'▾':'▸')+'</text>'+tlines(RL,X1+24,rcy)+'<text class="ct" x="'+(X1+W1-10)+'" y="'+(rcy+4)+'" text-anchor="end">'+R.n+'</text>';
+    nodes+='<g class="nd l1'+(rM?'':' dim')+(rSel?' sel':'')+'" role="button" tabindex="0" aria-expanded="'+ropen+'" data-t="row" data-r="'+rid+'" data-key="row:'+rid+'"><rect class="bx" x="'+X1+'" y="'+(rcy-rh/2)+'" width="'+W1+'" height="'+rh+'" rx="6"/>'+rn+'</g>';
+    y+=8;
+  });
+  $("treesvg").innerHTML='<svg class="tree" viewBox="0 0 '+TOT+' '+(y+4)+'" role="group" aria-label="Tree of asset classes, approaches and methods">'+links+nodes+'</svg>';
+}
+function renderPlaybook(){
+  var el=$("detail"),rid=st.row,R=ROWS.filter(function(r){return r[0]===rid})[0];
+  el.style.setProperty("--c","var(--ink)");
+  var ms=S.filter(function(x){return x.r===rid}),h='';
+  if(st.mode==="row"){
+    var apps={};ms.forEach(function(x){apps[x.a]=(apps[x.a]||0)+1});
+    var keys=Object.keys(apps);
+    h+='<div class="meta"><span>'+(R[3]==="What do you want to trade?"||ROWS.indexOf(R)<8?'Asset class':'Cross-asset tools')+'</span><span>'+ms.length+' methods</span><span>'+keys.length+' approaches</span></div>';
+    h+='<h2>'+esc(R[1])+'</h2><p>'+esc(ROWINFO[rid])+'</p>';
+    h+='<div class="meta" style="margin-top:6px">Pick an approach</div><div class="pblist">'+keys.map(function(k){return '<button class="pbm" data-app="'+k+'">'+esc(APP[k])+' <span class="st">'+apps[k]+'</span></button>'}).join('')+'</div>';
+    h+='<p class="note">Instruments are a general description in my own words, not a sourced list.</p>';
+  }else{
+    var A=APP[st.app],list=sorted(ms.filter(function(x){return x.a===st.app})),sk={},cb=COMBO[rid+"|"+st.app]||{};
+    list.forEach(function(x){x.s.forEach(function(k){sk[k]=1})});
+    h+='<div class="meta"><span>Playbook</span><span>'+list.length+' method'+(list.length===1?'':'s')+' here</span></div>';
+    h+='<h2>'+esc(R[1])+' &times; '+esc(A)+'</h2>';
+    if(cb.h)h+='<p class="lead">'+esc(cb.h)+'</p>';
+    h+='<div class="pblist">'+list.map(function(x){return '<button class="pbm" data-id="'+x.id+'">'+esc(x.n)+'<span class="st">'+stars(x.stars)+'</span></button>'}).join('')+'</div>';
+    h+='<div class="evs"><div class="ev"><b>What you trade or use</b>'+esc(ROWINFO[rid])+'</div><div class="ev"><b>Data it leans on</b>'+esc(cb.d||APPINFO[st.app].data)+'</div><div class="ev"><b>What usually goes wrong</b>'+esc(cb.w||APPINFO[st.app].risk)+'</div>';
+    if(cb.who){var fake={r:rid,a:st.app,n:""};h+=takesHtml(fake)}
+    h+='</div>';
+    h+='<div class="skills" aria-label="Skills needed">'+Object.keys(sk).map(function(k){return '<span>'+SK[k]+'</span>'}).join('')+'</div>';
+    h+='<p class="note">Written by me for this asset class and approach, not sourced. Capital, data and team are judgments and vary by method. Each method has its own panel with whatever evidence I found.</p>';
+  }
+  el.innerHTML=h;
+}
+function render(){
+  stats();
+  $("treeview").hidden=st.view!=="tree";$("mapview").hidden=st.view!=="map";$("tabview").hidden=st.view!=="tab";
+  if(st.view==="tree")renderTree();else if(st.view==="map")renderMap();else renderTable();
+  if(st.view==="tree"&&st.mode!=="leaf")renderPlaybook();else renderDetail();
+}
+function setView(v){
+  st.view=v;["tree","map","tab"].forEach(function(k){$("v"+k).setAttribute("aria-pressed",String(k===v))});
+  if(v==="tree"&&st.mode==="leaf")openPath(S[st.sel]);
+  render();
+}
+function treeAct(e){
+  var g=e.target.closest&&e.target.closest(".nd");if(!g)return;var t=g.dataset.t,key=g.dataset.key;
+  if(t==="leaf"){st.sel=+g.dataset.id;st.mode="leaf"}
+  else if(t==="row"){var k=g.dataset.r,same=st.mode==="row"&&st.row===k;st.open[k]=same?!st.open[k]:true;st.mode="row";st.row=k}
+  else{var k2=g.dataset.r+"|"+g.dataset.a,same2=st.mode==="pb"&&st.row===g.dataset.r&&st.app===g.dataset.a;st.open[k2]=same2?!st.open[k2]:true;st.open[g.dataset.r]=true;st.mode="pb";st.row=g.dataset.r;st.app=g.dataset.a}
+  render();
+  var n=$("treesvg").querySelector('[data-key="'+key+'"]');if(n)n.focus({preventScroll:true});
+}
+function fill(id,opts){var s=$(id);opts.forEach(function(o){var e=document.createElement("option");e.value=o[0];e.textContent=o[1];s.appendChild(e)})}
+fill("stars",[["0","Any"],["3","★★★ and up"],["4","★★★★ and up"],["5","★★★★★ only"]]);
+fill("firm",[["","Any"],["any","Any named firm"]].concat(Object.keys(FIRMS).map(function(k){return [k,FIRMS[k]]})));
+fill("cfa",[["","Any"]].concat(Object.keys(APP).map(function(k){return [k,APP[k]]})));
+fill("who",[["","Anyone"]].concat(Object.keys(WHO).map(function(k){return [k,WHO[k]]})));
+fill("capsel",[["","Any"],["S","Small only"],["M","Up to moderate"]]);
+fill("skill",[["","Any"]].concat(Object.keys(SK).map(function(k){return [k,SK[k]]})));
+[1,2,3].forEach(function(t){$("tg"+t).addEventListener("click",function(){st.tier[t]=!st.tier[t];this.setAttribute("aria-pressed",st.tier[t]);render()})});
+$("tgs").addEventListener("click",function(){st.sort=!st.sort;this.setAttribute("aria-pressed",st.sort);render()});
+$("stars").addEventListener("change",function(){st.min=+this.value;render()});
+$("firm").addEventListener("change",function(){st.firm=this.value;render()});
+$("cfa").addEventListener("change",function(){st.cfa=this.value;if(st.cfa)S.forEach(function(x){if(x.a===st.cfa){st.open[x.r]=true;st.open[x.r+"|"+x.a]=true}});render()});
+$("who").addEventListener("change",function(){st.who=this.value;render()});
+$("capsel").addEventListener("change",function(){st.cap=this.value;render()});
+$("skill").addEventListener("change",function(){st.skill=this.value;render()});
+$("q").addEventListener("input",function(){doSearch(this.value)});
+$("q").addEventListener("keydown",function(e){
+  if(e.key==="Escape"){this.value="";doSearch("")}
+  else if(e.key==="Enter"&&st.hitList&&st.hitList.length){e.preventDefault();goTo(st.hitList[0].id)}
+  else if(e.key==="ArrowDown"){var b=$("qres").querySelector(".qr");if(b){e.preventDefault();b.focus()}}
+});
+$("qres").addEventListener("click",function(e){var b=e.target.closest(".qr");if(b)goTo(+b.dataset.id)});
+$("qres").addEventListener("keydown",function(e){
+  var b=e.target.closest(".qr");if(!b)return;
+  if(e.key==="ArrowDown"&&b.nextElementSibling&&b.nextElementSibling.classList.contains("qr")){e.preventDefault();b.nextElementSibling.focus()}
+  else if(e.key==="ArrowUp"){e.preventDefault();var p=b.previousElementSibling;if(p&&p.classList.contains("qr"))p.focus();else $("q").focus()}
+});
+$("vtree").addEventListener("click",function(){setView("tree")});
+$("vmap").addEventListener("click",function(){setView("map")});
+$("vtab").addEventListener("click",function(){setView("tab")});
+$("mapview").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;st.sel=+b.dataset.id;st.mode="leaf";render()});
+$("treesvg").addEventListener("click",treeAct);
+$("treesvg").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){if(e.target.closest&&e.target.closest(".nd")){e.preventDefault();treeAct(e)}}});
+$("xall").addEventListener("click",function(){ROWS.forEach(function(r){st.open[r[0]]=true});S.forEach(function(x){st.open[x.r+"|"+x.a]=true});render()});
+$("call").addEventListener("click",function(){st.open={};render()});
+$("detail").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||st.view!=="tree")return;
+  if(b.dataset.id!==undefined){st.sel=+b.dataset.id;st.mode="leaf";openPath(S[st.sel])}
+  else if(b.dataset.app){st.open[st.row]=true;st.open[st.row+"|"+b.dataset.app]=true;st.mode="pb";st.app=b.dataset.app}
+  render();
+});
+render();
+</script>
+</body>
+</html>
