@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+statsmodels
+matplotlib
+# optional, for live data (the loader falls back to plain HTTPS if missing):
+# yfinance
